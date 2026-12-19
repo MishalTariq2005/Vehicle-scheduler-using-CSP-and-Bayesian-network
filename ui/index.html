@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Mission Control</title>
+<script>
+  // Apply the saved / system theme before first paint (no flash of the wrong theme).
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("oel-theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand-title">OEL-Agent <span class="dim">//</span> Mission Control</div>
+      <div class="brand-sub" id="instance-sub">loading instance…</div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Project parts">
+    <button role="tab" data-tab="sim" aria-selected="true">Simulation</button>
+    <button role="tab" data-tab="route" aria-selected="false">Route Planning</button>
+    <button role="tab" data-tab="rival" aria-selected="false">Rival</button>
+    <button role="tab" data-tab="llm" aria-selected="false">LLM Dispatcher</button>
+  </nav>
+  <div class="top-right">
+    <div class="group-chip" id="group-chip" title="Group (from oel_instance.stamp)">…</div>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle light / dark theme" title="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ============================ left: controls -->
+  <aside class="col col-left" aria-label="Controls">
+    <section class="card">
+      <h2 class="card-h"><span class="num">01</span> Planner &amp; agent</h2>
+      <label class="field"><span>Search strategy <small>(Route Planning)</small></span>
+        <select id="algo"></select></label>
+      <div class="field"><span>Our agent near the rival</span>
+        <div class="seg" id="mode" role="radiogroup">
+          <button data-v="alphabeta" aria-pressed="true">Alpha-Beta</button>
+          <button data-v="minimax" aria-pressed="false">Minimax</button>
+          <button data-v="plan_only" aria-pressed="false">Plan only</button>
+        </div></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h"><span class="num">02</span> Live viva parameters</h2>
+      <label class="field"><span>Slip probability <b class="val" id="slip-val"></b></span>
+        <input type="range" id="slip" min="0" max="0.5" step="0.01"></label>
+      <div class="field row"><span>Fuel capacity</span>
+        <div class="stepper" data-for="capacity"><button data-d="-5" aria-label="Less fuel">−</button><input id="capacity" type="number" min="20" max="400" step="5"><button data-d="5" aria-label="More fuel">+</button></div></div>
+      <div class="field row"><span>Rival search depth</span>
+        <div class="stepper" data-for="depth"><button data-d="-1" aria-label="Shallower">−</button><input id="depth" type="number" min="1" max="8" step="1"><button data-d="1" aria-label="Deeper">+</button></div></div>
+      <div class="field row"><span>Game seed</span>
+        <div class="stepper" data-for="seed"><button data-d="-1" aria-label="Previous seed">−</button><input id="seed" type="number" min="0" max="999" step="1"><button data-d="1" aria-label="Next seed">+</button></div></div>
+      <div class="field"><span>Rival <small>(instance type: chaser)</small></span>
+        <div class="seg" id="rival-type" role="radiogroup">
+          <button data-v="none" aria-pressed="false" title="No rival: only the robot, slip, fuel, stations, one-way streets and replanning">Off</button>
+          <button data-v="smart" aria-pressed="true" title="Same chaser, smarter: lair near our route, patrols, remembers us, cuts off our A* path; both sides avoid back-and-forth loops">Chaser <small>smart</small></button>
+        </div>
+        <small class="hint" id="rival-hint"></small></div>
+      <details class="adv">
+        <summary>Rival details</summary>
+        <label class="field row"><span>Lair</span>
+          <select id="lair-mode"><option value="random">random</option><option value="near_route">near our route</option></select></label>
+        <label class="field row check"><span>Patrol when out of sight</span><input type="checkbox" id="patrol"></label>
+        <label class="field row check"><span>Anti-loop (no back-and-forth)</span><input type="checkbox" id="anti-loop"></label>
+        <div class="field row"><span>Memory (turns)</span>
+          <div class="stepper" data-for="memory"><button data-d="-1" aria-label="Less memory">−</button><input id="memory" type="number" min="0" max="30" step="1"><button data-d="1" aria-label="More memory">+</button></div></div>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h"><span class="num">03</span> Active twists</h2>
+      <label class="twist t-fuel"><input type="checkbox" id="tw-fuel"><span class="tw-name">Fuel limit + charging</span><span class="sw" aria-hidden="true"></span></label>
+      <label class="twist t-oneway"><input type="checkbox" id="tw-one_way"><span class="tw-name">One-way streets</span><span class="sw" aria-hidden="true"></span></label>
+      <label class="twist t-cargo"><input type="checkbox" id="tw-heavy_cargo"><span class="tw-name">Heavy Cargo <small>burn = 1 + parcels</small></span><span class="sw" aria-hidden="true"></span></label>
+    </section>
+
+    <section class="card">
+      <h2 class="card-h"><span class="num">04</span> Playback</h2>
+      <button class="btn primary" id="play"><span id="play-label">▶ Run</span></button>
+      <div class="btn-row">
+        <button class="btn" id="step-btn">Step ›</button>
+        <button class="btn" id="reset-btn">↺ Reset</button>
+      </div>
+      <label class="field row"><span>Speed</span>
+        <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+    </section>
+  </aside>
+
+  <!-- ============================ centre: grid -->
+  <section class="col col-center card grid-card" aria-label="Grid">
+    <div class="grid-head">
+      <h2 class="grid-title"><span class="live-dot" aria-hidden="true"></span><span id="grid-title">Grid city</span></h2>
+      <div class="chips">
+        <span class="chip mono" id="hover-chip">hover a cell</span>
+        <span class="chip mono accent" id="frame-chip">–</span>
+      </div>
+    </div>
+    <div class="slider-row" id="route-slider-row" hidden>
+      <label for="route-step">Step along plan</label>
+      <input type="range" id="route-step" min="0" max="0" value="0">
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="grid" aria-label="Delivery grid"></canvas>
+      <div class="busy" id="busy" hidden><span class="spinner"></span><span id="busy-text">Computing…</span></div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <!-- ============================ right: stats + panel -->
+  <aside class="col col-right" aria-label="Statistics">
+    <div class="stats">
+      <div class="stat"><div class="stat-l" id="s1-l">Path cost</div><div class="stat-v" id="s1-v">–</div></div>
+      <div class="stat"><div class="stat-l" id="s2-l">Fuel left</div><div class="stat-v" id="s2-v">–</div></div>
+      <div class="stat"><div class="stat-l" id="s3-l">Nodes expanded</div><div class="stat-v" id="s3-v">–</div></div>
+      <div class="stat"><div class="stat-l" id="s4-l">Slips / replans</div><div class="stat-v" id="s4-v">–</div></div>
+    </div>
+
+    <section class="card panel" data-panel="sim">
+      <h2 class="card-h between">Live simulation &amp; replan log <span class="badge live" id="outcome-badge">LIVE</span></h2>
+      <div class="log" id="log" aria-live="polite"></div>
+    </section>
+
+    <section class="card panel" data-panel="route" hidden>
+      <h2 class="card-h">Fuel along the route</h2>
+      <canvas id="fuel-chart" class="chart" aria-label="Fuel along the planned route"></canvas>
+      <dl class="kv" id="plan-kv"></dl>
+      <p class="note" id="plan-note"></p>
+    </section>
+
+    <section class="card panel" data-panel="rival" hidden>
+      <h2 class="card-h">Rival state</h2>
+      <dl class="kv" id="rival-kv"></dl>
+      <h2 class="card-h">Minimax vs Alpha-Beta <small>(this position)</small></h2>
+      <canvas id="node-chart" class="chart" aria-label="Nodes per depth"></canvas>
+      <div class="chart-legend" id="node-legend"></div>
+      <table class="tbl" id="node-table"></table>
+    </section>
+
+    <section class="card panel" data-panel="llm" hidden>
+      <h2 class="card-h">Dispatcher request <small id="llm-model"></small></h2>
+      <textarea id="llm-text" rows="3" placeholder="e.g. Deliver stop [6,2] first and avoid mud."></textarea>
+      <div class="llm-opts">
+        <label class="check-inline"><input type="checkbox" id="llm-validate" checked> Validation layer</label>
+        <label class="check-inline"><input type="checkbox" id="llm-offline"> Cached replies only</label>
+      </div>
+      <select id="llm-cached" aria-label="Replay a cached request"><option value="">Replay a cached request…</option></select>
+      <button class="btn primary" id="llm-run">Send to dispatcher</button>
+      <div class="trace" id="llm-trace"></div>
+    </section>
+
+    <section class="card stamp-card">
+      <h2 class="card-h between">Verification stamp <span class="ok" aria-hidden="true">✓</span></h2>
+      <div class="stamp mono" id="stamp">…</div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span>OEL-Agent // Autonomous delivery under uncertainty and competition</span>
+  <span id="status" class="mono">connecting…</span>
+</footer>
+<div class="tooltip" id="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

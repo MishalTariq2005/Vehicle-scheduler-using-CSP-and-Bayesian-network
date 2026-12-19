@@ -1,0 +1,86 @@
+# CS-370 OEL - project configuration.
+# instance.json holds the generated instance + derived twist parameters.
+# Anything under `overrides:` replaces the same key from instance.json,
+# so the instructor can change a parameter live in the viva and rerun.
+
+# Group members (printed on every output via stamp()).
+members:
+  - ["Rimsha Irfan", "470427"]
+  - ["Mishal Tariq", "467741"]
+  - ["<Third Member Full Name>", "486743"]
+
+instance_file: instance.json
+
+# Twist on/off switches.
+twists_enabled:
+  fuel: true          # fuel limit with charging stations
+  one_way: true       # one-way streets
+  heavy_cargo: true   # our third twist: fuel per move = 1 + parcels on board
+
+# Live overrides. Examples:
+#   slip_probability: 0.5
+#   fuel_capacity: 120
+#   delivery_stops: [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]
+overrides: {}
+
+# Part C: reduced game against the chaser.
+game:
+  agent_depth: null        # plies for OUR Alpha-Beta; null = same as instance adversary_search_depth
+  window_radius: 5         # game is played inside a (2r+1)x(2r+1) window around our agent (keep >= trigger_distance)
+  trigger_distance: 5      # game mode starts when the chaser can reach us in <= this many moves
+  chaser_terrain: [road, grass]   # chaser is a road vehicle: it cannot enter mud or ford
+  chaser_sight: 7          # chaser pursues only if it can reach us within this many moves, else returns to its lair
+  capture_penalty: 30     # cost added per capture; chaser is then sent back to its lair
+  max_captures: 3          # 3rd capture = loss
+  turn_limit: 250
+  fuel_reserve: 36         # simulator's A* prefers the largest reserve in 36, 30, ..., 6 ... (0 = pure deterministic plan)
+  reserve_max_extra_cost: 24  # ... but only if that plan costs at most this much more than the cost-optimal one
+  n_games: 30
+  # hand-picked starting weights (part_c_smart.py tunes them and saves results/smart_chaser/c_tuned_weights.json)
+  weights: {chase: 2.0, progress: 1.0, cargo: 2.0, fuel: 1.0, escape: 0.5}
+  # Rival switches. The instance's rival is a CHASER; we use the SMART chaser everywhere (Part C, UI, control tower).
+  rival_type: smart        # none (robot alone) | smart (chases us and cuts off our predicted A* path)
+  lair_mode: near_route    # near_route (lair on the road/grass island closest to our A* route) | random
+  patrol: true             # patrol its island when we are out of sight, instead of waiting at the lair
+  memory_turns: 8          # after losing sight, keep heading for our last seen position for this many turns
+  # Anti-loop (fixes the back-and-forth livelock of depth-limited search).
+  anti_loop: true          # repetition penalty + loop breaking for our agent, no mirroring for the chaser
+  loop_window: 12          # how many recent (agent, chaser, delivered) states the agent remembers
+  loop_repeats: 3          # the same state this many times = a loop -> commit to a detour
+  commit_turns: 4          # turns to follow the detour (rival's cell + neighbours made expensive) without game search
+  repeat_penalty: 15       # evaluation penalty for a search leaf that recreates a remembered state
+  # The smart-chaser preset (same values as above): part_c_smart.py, the UI's "Chaser (smart)" and the control tower.
+  rival_upgrade: {rival_type: smart, lair_mode: near_route, patrol: true, memory_turns: 8, anti_loop: true}
+
+llm:
+  # qwen3:4b-instruct = the NON-thinking Qwen3-4B. The thinking qwen3:4b needed 1000-2000 tokens of
+  # thinking per request (5-10 min each on our CPU), so 20 requests would take hours.
+  model: qwen3:4b-instruct
+  think: false             # true only for a thinking model (e.g. qwen3:4b); its <think> text is saved as the Thought
+  base_url: http://localhost:11434
+  temperature: 0
+
+# ---------------------------------------------------------------- semester project (Smart City Control Tower)
+# Live changes to the INSTANCE's project values (instance.json -> project_extension), one key at a time. Examples:
+#   fleet_size: 4
+#   parcels_per_day: 40
+#   risk_lambda: 1.5
+#   charging_bays: 2
+#   disruptions: [{slot: 3, type: rush_parcel, target: 4}, {slot: 5, type: road_closure, target: 1}]
+project_overrides: {}
+
+# Our own project design choices (documented in docs/project_*.md).
+project:
+  depot: null              # null = the OEL start cell
+  slot_length: null        # null = slot_margin x the farthest depot round trip on the map (computed); or a number
+  slot_margin: 1.2         # same 20% margin rule as the fuel capacity
+  standard_share: 0.6      # share of standard parcels; the rest is split equally over the special classes
+  days: 10                 # simulated days per configuration (C0 / C1 / C2)
+  csp_max_assignments: 1000000   # budget for plain backtracking (and MRV+FC on the stress test)
+  csp_max_seconds: 60
+  mc_max_steps: 20000      # min-conflicts: steps per restart
+  mc_restarts: 5
+  bn_runs: 5000            # true-world simulator runs used to learn the CPTs (brief: >= 2000)
+  rush_slots: [1, 2, 5, 6] # morning and evening rush hour
+  event_radius: 3          # public event affects cells within this Manhattan distance of its centre
+  delay_factor: 1.5        # a delayed trip takes this many times its planned time

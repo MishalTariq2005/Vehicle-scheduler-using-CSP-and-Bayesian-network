@@ -1,0 +1,989 @@
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+
+=== Instance + twist parameters ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+{
+  "instance_id": "fb8c20d6",
+  "charging_stations": [
+    [
+      13,
+      8
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      9,
+      12
+    ]
+  ],
+  "fuel_capacity": 140,
+  "twist_derivation": {
+    "seed_tag": "twists",
+    "capacity_drawn": 85,
+    "min_feasible_capacity": 117,
+    "one_way_streets": 5,
+    "one_way_corridors_rejected": 0
+  }
+}
+one-way cells: 17
+--- Instance + twist parameters: 1 s
+
+=== Grid figure ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+saved C:\Users\dell1\OneDrive\Desktop\AI oel\results\grid.png
+saved C:\Users\dell1\OneDrive\Desktop\AI oel\results\grid_dark.png
+--- Grid figure: 4 s
+
+=== Part A: cost-map benchmark ===
+  20x20   vectorised       12.7 us   loop       87.3 us   speed-up    6.9x
+  40x40   vectorised       24.0 us   loop      281.8 us   speed-up   11.7x
+ 100x100  vectorised       53.8 us   loop     2190.9 us   speed-up   40.8x
+ 200x200  vectorised       87.5 us   loop     9814.0 us   speed-up  112.2x
+ 500x500  vectorised     3225.1 us   loop    82183.7 us   speed-up   25.5x
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+--- Part A: cost-map benchmark: 3 s
+
+=== Part A: reflex-agent demo ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+delivered (17, 18) after 15 moves, fuel left 50
+OUT OF FUEL at (15, 14) after 25 moves, delivered 1, heading to (13, 13)
+--- Part A: reflex-agent demo: 0 s
+
+=== Part B: route planning ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+
+Part B: effect of each twist on the optimal plan (A*, our heuristic)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Setting | Optimal cost | Moves | Delivery order | Station visits | Min fuel on plan | A* nodes
+All twists on | 268.0 | 70 | S5 → S1 → S3 → S2 → S4 | 2 | 15 | 1691
+Heavy Cargo off | 228.0 | 54 | S1 → S5 → S3 → S2 → S4 | 1 | 110 | 322
+One-way off | 267.0 | 70 | S5 → S1 → S3 → S2 → S4 | 2 | 15 | 1875
+Fuel off (=> Heavy Cargo irrelevant) | 228.0 | 54 | S1 → S5 → S3 → S2 → S4 | 0 | - | 105
+
+Part B: all planners on instance fb8c20d6   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Algorithm | Status | Cost | Moves | Nodes expanded | Runtime (ms) | Peak mem (KB) | Gap vs optimal
+BFS | ok | 306.0 | 68 | 41267 | 1015 | 6334 | 14.2%
+DLS (limit=68) | node_limit | - | - | 300001 | 16729 | 151 | -
+IDS | node_limit | - | - | 300001 | 13331 | 167 | -
+UCS (h=0) | ok | 268.0 | 70 | 57121 | 2965 | 16389 | 0.0%
+A* Manhattan×2 | ok | 268.0 | 70 | 44290 | 2553 | 15854 | 0.0%
+A* farthest×2 | ok | 268.0 | 70 | 37074 | 2494 | 10924 | 0.0%
+A* ours (no fuel check) | ok | 268.0 | 70 | 2933 | 212 | 1002 | 0.0%
+A* ours | ok | 268.0 | 70 | 1691 | 155 | 559 | 0.0%
+Weighted A* ours w=1.2 | ok | 274.0 | 72 | 1675 | 128 | 526 | 2.2%
+Weighted A* ours w=5 | ok | 276.0 | 70 | 1952 | 141 | 710 | 3.0%
+Weighted A* Manhattan w=3 | ok | 274.0 | 68 | 31379 | 1648 | 10037 | 2.2%
+Greedy ours | ok | 453.0 | 106 | 1963 | 72 | 680 | 69.0%
+
+Part B: empirical consistency and admissibility on instance fb8c20d6   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Heuristic | States checked | Edges checked | Consistency violations | Worst gap | Admissibility violations on optimal path | mean h/true | max h/true
+ours | 100000 | 185484 | 0 | 0.0 | 0 | 0.910 | 1.000
+ours_no_fuel | 100000 | 238726 | 0 | 0.0 | 0 | 0.910 | 1.000
+manhattan | 100000 | 238932 | 0 | 0.0 | 0 | 0.191 | 0.600
+farthest | 100000 | 238932 | 0 | 0.0 | 0 | 0.299 | 0.600
+
+Part B: IDS vs A* (single-stop sub-problems of growing depth)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Depth (moves) | Start->stop | IDS: status / nodes / peak / time | IDS without cycle check: status / nodes | A* ours: nodes / stored / peak | A* Manhattan: nodes / stored / peak | A* Manhattan, limit 300 states | UCS, limit 300 states | Cost IDS vs A*
+4 | (9, 13)->(13, 13) | ok / 28 / 10KB / 1ms | ok / 37 | 4 / 15 st / 4KB | 19 / 40 st / 8KB | ok | ok | 20.0 vs 20.0
+6 | (9, 5)->(4, 4) | ok / 68 / 15KB / 1ms | ok / 142 | 6 / 19 st / 4KB | 20 / 42 st / 7KB | ok | ok | 34.0 vs 30.0
+8 | (6, 2)->(3, 7) | ok / 320 / 27KB / 9ms | ok / 2092 | 8 / 24 st / 5KB | 13 / 29 st / 5KB | ok | ok | 28.0 vs 22.0
+10 | (8, 10)->(4, 4) | ok / 2347 / 52KB / 52ms | ok / 44580 | 10 / 33 st / 5KB | 83 / 136 st / 25KB | ok | memory_limit | 52.0 vs 41.0
+12 | (10, 8)->(3, 7) | ok / 5560 / 61KB / 97ms | ok / 167253 | 12 / 37 st / 5KB | 142 / 219 st / 37KB | ok | memory_limit | 49.0 vs 45.0
+14 | (6, 12)->(6, 2) | ok / 7917 / 68KB / 140ms | node_limit / 300001 | 14 / 44 st / 8KB | 285 / 384 st / 78KB | memory_limit | memory_limit | 76.0 vs 69.0
+16 | (15, 9)->(4, 4) | ok / 11858 / 68KB / 224ms | node_limit / 300001 | 16 / 49 st / 8KB | 463 / 610 st / 120KB | memory_limit | memory_limit | 70.0 vs 66.0
+18 | (9, 10)->(17, 18) | ok / 185362 / 95KB / 3507ms | node_limit / 300001 | 20 / 59 st / 12KB | 776 / 1001 st / 209KB | memory_limit | memory_limit | 79.0 vs 73.0
+scenario 1/30 done (optimal 281.0)
+scenario 2/30 done (optimal 203.0)
+scenario 3/30 done (optimal 234.0)
+scenario 4/30 done (optimal 189.0)
+scenario 5/30 done (optimal 334.0)
+scenario 6/30 done (optimal 203.0)
+scenario 7/30 done (optimal 297.0)
+scenario 8/30 done (optimal 216.0)
+scenario 9/30 done (optimal 175.0)
+scenario 10/30 done (optimal 394.0)
+scenario 11/30 done (optimal 277.0)
+scenario 12/30 done (optimal 119.0)
+scenario 13/30 done (optimal 230.0)
+scenario 14/30 done (optimal 227.0)
+scenario 15/30 done (optimal 240.0)
+scenario 16/30 done (optimal 153.0)
+scenario 17/30 done (optimal 198.0)
+scenario 18/30 done (optimal 253.0)
+scenario 19/30 done (optimal 274.0)
+scenario 20/30 done (optimal 233.0)
+scenario 21/30 done (optimal 223.0)
+scenario 22/30 done (optimal 283.0)
+scenario 23/30 done (optimal 211.0)
+scenario 24/30 done (optimal 435.0)
+scenario 25/30 done (optimal 173.0)
+scenario 26/30 done (optimal 424.0)
+scenario 27/30 done (optimal 227.0)
+scenario 28/30 done (optimal 322.0)
+scenario 29/30 done (optimal 231.0)
+scenario 30/30 done (optimal 275.0)
+
+Part B: 30 seeded scenarios (mean ± 95% CI)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Configuration | Nodes expanded | Runtime (ms) | Peak mem (KB) | Cost | Gap vs optimal (%) | # worse plans | Budget hit
+BFS | 97828 ± 18240 | 2496.4 ± 514.5 | 17178 ± 3260 | 269.1 ± 30.3 | 6.98 ± 1.20 | 29/30 | budget hit 0/30
+DLS (limit = BFS moves) | 300001 ± 0 | 14060.5 ± 1171.0 | 106 ± 10 | - | - | 0/0 | budget hit 30/30
+IDS | 300001 ± 0 | 11557.5 ± 743.6 | 211 ± 38 | - | - | 0/0 | budget hit 30/30
+UCS (h=0) | 122163 ± 18985 | 5621.3 ± 1041.2 | 35618 ± 5884 | 251.1 ± 27.6 | 0.00 ± 0.00 | 0/30 | budget hit 0/30
+A* Manhattan×2 | 94580 ± 15897 | 6163.6 ± 1248.8 | 29797 ± 4974 | 251.1 ± 27.6 | 0.00 ± 0.00 | 0/30 | budget hit 0/30
+A* farthest×2 | 74642 ± 14257 | 4671.7 ± 990.8 | 23351 ± 4039 | 251.1 ± 27.6 | 0.00 ± 0.00 | 0/30 | budget hit 0/30
+A* ours (no fuel check) | 4222 ± 1805 | 242.8 ± 113.9 | 1478 ± 597 | 251.1 ± 27.6 | 0.00 ± 0.00 | 0/30 | budget hit 0/30
+A* ours | 2625 ± 1083 | 224.6 ± 103.9 | 999 ± 431 | 251.1 ± 27.6 | 0.00 ± 0.00 | 0/30 | budget hit 0/30
+Weighted A* ours w=1.2 | 1911 ± 939 | 153.9 ± 81.1 | 711 ± 386 | 251.9 ± 27.6 | 0.31 ± 0.31 | 8/30 | budget hit 0/30
+Weighted A* ours w=5 | 1189 ± 815 | 81.2 ± 52.9 | 386 ± 269 | 269.1 ± 30.3 | 6.97 ± 2.38 | 28/30 | budget hit 0/30
+Weighted A* Manhattan w=3 | 76010 ± 14797 | 4755.3 ± 1040.1 | 25963 ± 5226 | 256.6 ± 27.8 | 2.27 ± 0.87 | 23/30 | budget hit 0/30
+Greedy ours | 1280 ± 639 | 86.3 ± 45.9 | 421 ± 235 | 408.8 ± 55.9 | 64.43 ± 16.61 | 30/30 | budget hit 0/30
+
+Heuristic informedness at the start state (1.0 = perfect, >1 would be inadmissible)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Heuristic | h(start)/C* mean ± CI | min | max
+ours | 0.792 ± 0.039 | 0.572 | 0.991
+manhattan | 0.055 ± 0.014 | 0.006 | 0.152
+farthest | 0.174 ± 0.020 | 0.097 | 0.327
+--- Part B: route planning: 1593 s
+
+=== Part C: rival agent ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+
+Part C: node counts (mean over 40 real game-mode positions)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Depth (plies) | Minimax nodes | Alpha-Beta (no ordering) | Saved | Alpha-Beta (our ordering) | Saved | Minimax ms/move | Alpha-Beta ms/move | Same value & move
+2 | 13 | 9 | 25.0% | 9 | 26.1% | 0.2 | 0.1 | 40/40
+3 | 39 | 23 | 40.2% | 21 | 44.3% | 0.4 | 0.3 | 40/40
+4 | 102 | 45 | 56.2% | 40 | 60.7% | 1.1 | 0.5 | 40/40
+5 | 291 | 89 | 69.5% | 67 | 76.9% | 3.0 | 0.9 | 40/40
+6 | 781 | 157 | 80.0% | 112 | 85.6% | 7.8 | 1.5 | 40/40
+  tune chase=0.0 fuel=0.0 escape=0.0 cargo=None: score (4.0, -3, -293.1)
+  tune chase=0.0 fuel=0.0 escape=1.0 cargo=None: score (4.0, -3, -294.0)
+  tune chase=0.0 fuel=1.0 escape=0.0 cargo=None: score (4.0, -3, -299.4)
+  tune chase=0.0 fuel=1.0 escape=1.0 cargo=None: score (4.0, -3, -299.4)
+  tune chase=0.0 fuel=3.0 escape=0.0 cargo=None: score (4.0, -3, -299.4)
+  tune chase=0.0 fuel=3.0 escape=1.0 cargo=None: score (4.0, -3, -299.4)
+  tune chase=1.0 fuel=0.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=1.0 fuel=0.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=1.0 fuel=1.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=1.0 fuel=1.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=1.0 fuel=3.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=1.0 fuel=3.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=2.0 fuel=0.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=2.0 fuel=0.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=2.0 fuel=1.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=2.0 fuel=1.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=2.0 fuel=3.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=2.0 fuel=3.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=4.0 fuel=0.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=4.0 fuel=0.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=4.0 fuel=1.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=4.0 fuel=1.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=4.0 fuel=3.0 escape=0.0 cargo=None: score (4.0, -3, -351.4)
+  tune chase=4.0 fuel=3.0 escape=1.0 cargo=None: score (4.0, -3, -351.4)
+
+Part C: weight grid search (12 tuning games per setting, seeds 'tune-i', relentless chaser)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+w_chase | w_fuel | w_escape | Wins | Draws | Captures | Mean cost | Score (W + D/2)
+0.0 | 0.0 | 0.0 | 4 | 0 | 3 | 293.1 | 4.0
+0.0 | 0.0 | 1.0 | 4 | 0 | 3 | 294.0 | 4.0
+0.0 | 1.0 | 0.0 | 4 | 0 | 3 | 299.4 | 4.0
+0.0 | 1.0 | 1.0 | 4 | 0 | 3 | 299.4 | 4.0
+0.0 | 3.0 | 0.0 | 4 | 0 | 3 | 299.4 | 4.0
+0.0 | 3.0 | 1.0 | 4 | 0 | 3 | 299.4 | 4.0
+1.0 | 0.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+1.0 | 0.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+1.0 | 1.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+1.0 | 1.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+1.0 | 3.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+1.0 | 3.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+2.0 | 0.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+2.0 | 0.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+2.0 | 1.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+2.0 | 1.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+2.0 | 3.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+2.0 | 3.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+4.0 | 0.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+4.0 | 0.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+4.0 | 1.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+4.0 | 1.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+4.0 | 3.0 | 0.0 | 4 | 0 | 3 | 351.4 | 4.0
+4.0 | 3.0 | 1.0 | 4 | 0 | 3 | 351.4 | 4.0
+  Alpha-Beta, tuned weights: done
+  Alpha-Beta, hand-picked weights: done
+  Alpha-Beta, tuned, NO fuel reserve: done
+  Plan-only (ignores chaser): done
+
+Part C: 30 games per agent vs the chaser (seeds 'game-i', Wilson 95% CIs)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Agent | Win [95% CI] | Draw [95% CI] | Loss [95% CI] | Captures/game | Cost (finished games) | Game-mode turns/game | Loss reasons
+Alpha-Beta, tuned weights | 8/30 = 27% [14, 44] | 1/30 = 3% [1, 17] | 21/30 = 70% [52, 83] | 0.37 ± 0.35 | 372.7 ± 41.6 | 4.4 ± 4.3 | {'stranded (no fuel-feasible plan)': 17, 'turn limit': 1, 'caught 3 times': 3}
+Alpha-Beta, hand-picked weights | 8/30 = 27% [14, 44] | 1/30 = 3% [1, 17] | 21/30 = 70% [52, 83] | 0.40 ± 0.35 | 375.3 ± 43.8 | 8.7 ± 9.4 | {'stranded (no fuel-feasible plan)': 16, 'turn limit': 2, 'caught 3 times': 3}
+Alpha-Beta, tuned, NO fuel reserve | 6/30 = 20% [10, 37] | 1/30 = 3% [1, 17] | 23/30 = 77% [59, 88] | 0.30 ± 0.30 | 388.1 ± 63.1 | 3.6 ± 2.6 | {'stranded (no fuel-feasible plan)': 21, 'caught 3 times': 2}
+Plan-only (ignores chaser) | 8/30 = 27% [14, 44] | 1/30 = 3% [1, 17] | 21/30 = 70% [52, 83] | 0.53 ± 0.42 | 373.3 ± 42.1 | 0.0 ± 0.0 | {'stranded (no fuel-feasible plan)': 16, 'caught 3 times': 5}
+  slip 0.0: done
+  slip 0.18: done
+  slip 0.3: done
+  slip 0.5: done
+
+Part C: slip and replanning (30 games per slip value, tuned Alpha-Beta agent)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Slip p | Win [95% CI] | Slips/game | Slip replans/game | Other replans/game | Extra cost vs plan (finished) | Extra fuel vs plan (finished) | Fuel failures | Captures within 2 turns of a slip
+0.0 | 19/30 = 63% [46, 78] | 0.0 ± 0.0 | 0.0 ± 0.0 | 10.2 ± 9.6 | 13.2 ± 12.9 | 11.0 ± 6.3 | 5 | 0/5
+0.18 | 8/30 = 27% [14, 44] | 12.4 ± 3.1 | 12.4 ± 3.1 | 2.2 ± 2.6 | 101.3 ± 40.1 | 119.6 ± 50.9 | 17 | 10/11
+0.3 | 2/30 = 7% [2, 21] | 13.2 ± 3.5 | 13.2 ± 3.5 | 0.4 ± 0.4 | 267.5 ± 984.7 | 320.0 ± 813.2 | 28 | 2/2
+0.5 | 0/30 = 0% [0, 11] | 12.6 ± 5.4 | 12.6 ± 5.4 | 0.0 ± 0.0 | - | - | 30 | 2/2
+--- Part C: rival agent: 70 s
+
+=== Part C: no rival / chaser (original) / chaser (smart) + robot without a rival ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+  No rival / Alpha-Beta, tuned: done
+  No rival / Plan-only: done
+  Chaser (original) / Alpha-Beta, tuned: done
+  Chaser (original) / Plan-only: done
+  Chaser (smart) / Alpha-Beta, tuned: done
+  Chaser (smart) / Plan-only: done
+
+Part C: no rival vs chaser (original) vs chaser (smart) (30 games per row, seeds 'game-i', slip 0.18, Wilson 95% CIs)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Rival | Agent | Win [95% CI] | Draw [95% CI] | Loss [95% CI] | Captures/game | Game-mode turns/game | Loss reasons | Back-and-forth turns (mean longest run, max) | Turn-limit losses | Games where the rival never moved
+No rival | Alpha-Beta, tuned | 10/30 = 33% [19, 51] | 0/30 = 0% [0, 11] | 20/30 = 67% [49, 81] | 0.00 ± 0.00 | 0.0 ± 0.0 | {'stranded (no fuel-feasible plan)': 20} | 2.8 (max 7) | 0 | -
+No rival | Plan-only | 10/30 = 33% [19, 51] | 0/30 = 0% [0, 11] | 20/30 = 67% [49, 81] | 0.00 ± 0.00 | 0.0 ± 0.0 | {'stranded (no fuel-feasible plan)': 20} | 2.8 (max 7) | 0 | -
+Chaser (original) | Alpha-Beta, tuned | 8/30 = 27% [14, 44] | 1/30 = 3% [1, 17] | 21/30 = 70% [52, 83] | 0.37 ± 0.35 | 4.4 ± 4.3 | {'stranded (no fuel-feasible plan)': 17, 'turn limit': 1, 'caught 3 times': 3} | 3.4 (max 10) | 1 | 23/30
+Chaser (original) | Plan-only | 8/30 = 27% [14, 44] | 1/30 = 3% [1, 17] | 21/30 = 70% [52, 83] | 0.53 ± 0.42 | 1.6 ± 1.1 | {'stranded (no fuel-feasible plan)': 16, 'caught 3 times': 5} | 2.7 (max 7) | 0 | 23/30
+Chaser (smart) | Alpha-Beta, tuned | 3/30 = 10% [3, 26] | 1/30 = 3% [1, 17] | 26/30 = 87% [70, 95] | 0.57 ± 0.31 | 14.1 ± 5.5 | {'stranded (no fuel-feasible plan)': 24, 'caught 3 times': 2} | 0.5 (max 3) | 0 | 0/30
+Chaser (smart) | Plan-only | 0/30 = 0% [0, 11] | 0/30 = 0% [0, 11] | 30/30 = 100% [89, 100] | 1.77 ± 0.47 | 5.2 ± 1.3 | {'caught 3 times': 14, 'stranded (no fuel-feasible plan)': 16} | 0.0 (max 0) | 0 | 0/30
+  no rival: capacity 140, slip 0.0: done
+  no rival: capacity 140, slip 0.18: done
+  no rival: capacity 140, slip 0.3: done
+  no rival: capacity 170, slip 0.0: done
+  no rival: capacity 170, slip 0.18: done
+  no rival: capacity 170, slip 0.3: done
+  no rival: capacity 200, slip 0.0: done
+  no rival: capacity 200, slip 0.18: done
+  no rival: capacity 200, slip 0.3: done
+
+Part C: the robot WITHOUT a rival (30 games per row, seeds 'game-i', tuned A* replanning)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Slip p | Fuel capacity | Win [95% CI] | Loss [95% CI] | Loss reasons | Slips/game | Fuel left (finished) | Extra cost vs plan (finished) | Parcels delivered/game
+0.0 | 140 | 30/30 = 100% [89, 100] | 0/30 = 0% [0, 11] | {} | 0.0 ± 0.0 | 60.0 ± 0.0 | 6.0 ± 0.0 | 5.0 ± 0.0
+0.18 | 140 | 10/30 = 33% [19, 51] | 20/30 = 67% [49, 81] | {'stranded (no fuel-feasible plan)': 20} | 11.2 ± 1.8 | 40.4 ± 11.5 | 99.3 ± 35.9 | 2.7 ± 0.7
+0.3 | 140 | 2/30 = 7% [2, 21] | 28/30 = 93% [79, 98] | {'stranded (no fuel-feasible plan)': 28} | 14.7 ± 3.8 | 32.0 ± 50.8 | 267.5 ± 984.7 | 1.1 ± 0.5
+0.0 | 170 | 30/30 = 100% [89, 100] | 0/30 = 0% [0, 11] | {} | 0.0 ± 0.0 | 90.0 ± 0.0 | 6.0 ± 0.0 | 5.0 ± 0.0
+0.18 | 170 | 18/30 = 60% [42, 75] | 12/30 = 40% [25, 58] | {'stranded (no fuel-feasible plan)': 12} | 11.9 ± 2.5 | 71.7 ± 10.7 | 147.3 ± 21.0 | 3.4 ± 0.8
+0.3 | 170 | 6/30 = 20% [10, 37] | 24/30 = 80% [63, 90] | {'stranded (no fuel-feasible plan)': 24} | 17.2 ± 3.4 | 48.0 ± 24.4 | 242.2 ± 44.5 | 1.9 ± 0.7
+0.0 | 200 | 30/30 = 100% [89, 100] | 0/30 = 0% [0, 11] | {} | 0.0 ± 0.0 | 120.0 ± 0.0 | 0.0 ± 0.0 | 5.0 ± 0.0
+0.18 | 200 | 19/30 = 63% [46, 78] | 11/30 = 37% [22, 54] | {'stranded (no fuel-feasible plan)': 11} | 11.5 ± 2.0 | 122.4 ± 15.5 | 96.7 ± 28.9 | 3.8 ± 0.6
+0.3 | 200 | 2/30 = 7% [2, 21] | 28/30 = 93% [79, 98] | {'stranded (no fuel-feasible plan)': 28} | 17.2 ± 4.5 | 76.0 ± 101.6 | 257.0 ± 1385.0 | 1.4 ± 0.6
+--- Part C: no rival / chaser (original) / chaser (smart) + robot without a rival: 99 s
+
+=== Part D: LLM dispatcher ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+request 1 llm: FAIL 26s
+request 1 llm+val: FAIL 26s
+request 2 llm: OK 12s
+request 2 llm+val: OK 12s
+request 3 llm: OK 11s
+request 3 llm+val: OK 11s
+request 4 llm: OK 62s
+request 4 llm+val: OK 83s
+request 5 llm: FAIL 16s
+request 5 llm+val: FAIL 16s
+request 6 llm: OK 12s
+request 6 llm+val: OK 12s
+request 7 llm: FAIL 18s
+request 7 llm+val: FAIL 18s
+request 8 llm: OK 9s
+request 8 llm+val: OK 9s
+request 9 llm: OK 12s
+request 9 llm+val: OK 29s
+request 10 llm: FAIL 10s
+request 10 llm+val: FAIL 10s
+request 11 llm: OK 18s
+request 11 llm+val: OK 18s
+request 12 llm: FAIL 22s
+request 12 llm+val: FAIL 22s
+request 13 llm: FAIL 23s
+request 13 llm+val: FAIL 23s
+request 14 llm: OK 22s
+request 14 llm+val: OK 22s
+request 15 llm: FAIL 11s
+request 15 llm+val: OK 34s
+request 16 llm: OK 9s
+request 16 llm+val: OK 9s
+request 17 llm: FAIL 27s
+request 17 llm+val: FAIL 27s
+request 18 llm: OK 56s
+request 18 llm+val: OK 94s
+request 19 llm: FAIL 29s
+request 19 llm+val: FAIL 60s
+request 20 llm: FAIL 52s
+request 20 llm+val: FAIL 77s
+
+Part D: LLM dispatcher vs direct planner (20 requests)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Agent | Success [95% CI] | Mean cost (successful plans) | Tool calls/request | LLM calls/request | LLM seconds/request | Requests with wrong tool | with invented args | with ignored constraint
+Direct planner (hand-written calls) | 20/20 = 100% [84, 100] | 284.8 | 1.10 | 0.00 | 0 | 0 | 0 | 0
+LLM qwen3:4b-instruct, no validation | 10/20 = 50% [30, 70] | 295.7 | 1.20 | 1.00 | 23 | 1 | 15 | 4
+LLM qwen3:4b-instruct + validation layer | 11/20 = 55% [34, 74] | 296.9 | 1.50 | 1.30 | 31 | 1 | 15 | 3
+
+Part D: per-request results   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+# | Level | Request | Truth | LLM (no validation) | LLM + validation
+1 | easy | Plan the cheapest route that delivers all five parcels. | plan ok, cost 268.0 | FAIL | FAIL
+2 | easy | Plan a delivery route using uniform-cost search. | plan ok, cost 268.0 | OK (cost 268.0) | OK (cost 268.0)
+3 | easy | Plan a route with breadth-first search. | plan ok, cost 306.0 | OK (cost 306.0) | OK (cost 306.0)
+4 | easy | Deliver stop 5 first. | plan ok, cost 268.0 | OK (cost 307.0) | OK (cost 311.0)
+5 | easy | Please avoid ford cells. | plan ok, cost 268.0 | FAIL | FAIL
+6 | medium | Avoid mud on the route. | plan ok, cost 307.0 | OK (cost 307.0) | OK (cost 307.0)
+7 | medium | Make sure the robot still has at least 10 fuel when it finishes. | plan ok, cost 268.0 | FAIL | FAIL
+8 | medium | Deliver stop (4,4) first. | plan infeasible | OK | OK
+9 | medium | First go to (13,13), then (17,18), then deliver the rest. | plan ok, cost 268.0 | OK (cost 307.0) | OK (cost 311.0)
+10 | medium | Never drive against one-way streets, and deliver (13,13) and then (6,2) before the others. | plan ok, cost 286.0 | FAIL (cost 307.0) | FAIL (cost 307.0)
+11 | medium | Is the delivery order (3,7), (4,4), (6,2), (13,13), (17,18) possible with our fuel? | feasible=False | OK | OK
+12 | hard | Avoid mud and finish with at least 20 fuel. | plan ok, cost 307.0 | FAIL | FAIL
+13 | hard | Plan the route and then simulate 15 steps of driving. | plan ok, cost 268.0; simulate: running | FAIL | FAIL
+14 | hard | Can we finish all deliveries for a total cost under 250? | plan infeasible | OK | OK
+15 | hard | Deliver to (5,5) first. | invalid request (not a stop) | FAIL | OK
+16 | hard | Avoid both mud and ford, and deliver stop 5 first. | plan ok, cost 268.0 | OK (cost 268.0) | OK (cost 268.0)
+17 | hard | Finish the deliveries with at least 120 fuel left. | plan ok, cost 325.0 | FAIL | FAIL
+18 | very hard | Deliver in the order 5, 1, 3, 2, 4 and keep at least 15 fuel at the end. | plan ok, cost 268.0 | OK (cost 307.0) | OK (cost 307.0)
+19 | very hard | Check whether delivering (13,13) first and then (3,7) is fuel-feasible; if it is, plan that route avoiding ford. | feasible=True; plan ok, cost 286.0 | FAIL (cost 268.0) | FAIL
+20 | very hard | Deliver (13,13) first, then (3,7), avoid mud, finish with at least 30 fuel, keep the cost under 400, and simulate 20 steps. | plan ok, cost 328.0; simulate: stranded | FAIL (cost 307.0) | FAIL
+
+Part D: every LLM error (log)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+# | Mode | Error type | Detail
+1 | llm | invented_args | plan_route: added constraints the user never asked for: {'max_cost': 100, 'algorithm': 'ucs'}
+1 | llm | invented_args | plan status 'infeasible' but truth is 'ok'
+1 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'max_cost': 100, 'algorithm': 'ucs'}
+1 | llm+val | invented_args | plan status 'infeasible' but truth is 'ok'
+4 | llm | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+4 | llm | invented_args | plan_route: stop [1] is not a [row, col] pair of integers
+4 | llm | invented_args | plan_route: stop [2] is not a [row, col] pair of integers
+4 | llm | invented_args | plan_route: stop [3] is not a [row, col] pair of integers
+4 | llm | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+4 | llm | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+4 | llm+val | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+4 | llm+val | invented_args | plan_route: stop [1] is not a [row, col] pair of integers
+4 | llm+val | invented_args | plan_route: stop [2] is not a [row, col] pair of integers
+4 | llm+val | invented_args | plan_route: stop [3] is not a [row, col] pair of integers
+4 | llm+val | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+4 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+5 | llm | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]}
+5 | llm | invented_args | plan status 'infeasible' but truth is 'ok'
+5 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]}
+5 | llm+val | invented_args | plan status 'infeasible' but truth is 'ok'
+7 | llm | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+7 | llm | invented_args | plan status 'infeasible' but truth is 'ok'
+7 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+7 | llm+val | invented_args | plan status 'infeasible' but truth is 'ok'
+8 | llm | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+8 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+9 | llm | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+9 | llm | invented_args | plan_route: stop [1] is not a [row, col] pair of integers
+9 | llm | invented_args | plan_route: stop [2] is not a [row, col] pair of integers
+9 | llm | invented_args | plan_route: stop [3] is not a [row, col] pair of integers
+9 | llm | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+9 | llm | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+9 | llm+val | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+9 | llm+val | invented_args | plan_route: stop [1] is not a [row, col] pair of integers
+9 | llm+val | invented_args | plan_route: stop [2] is not a [row, col] pair of integers
+9 | llm+val | invented_args | plan_route: stop [3] is not a [row, col] pair of integers
+9 | llm+val | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+9 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+10 | llm | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+10 | llm | ignored_constraint | delivery order [[13, 13], [17, 18], [6, 2], [4, 4], [3, 7]] breaks required [[13, 13], [6, 2]]
+10 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+10 | llm+val | ignored_constraint | delivery order [[13, 13], [17, 18], [6, 2], [4, 4], [3, 7]] breaks required [[13, 13], [6, 2]]
+12 | llm | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]}
+12 | llm | invented_args | plan status 'infeasible' but truth is 'ok'
+12 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]}
+12 | llm+val | invented_args | plan status 'infeasible' but truth is 'ok'
+13 | llm | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+13 | llm | invented_args | plan status 'infeasible' but truth is 'ok'
+13 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+13 | llm+val | invented_args | plan status 'infeasible' but truth is 'ok'
+14 | llm | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+14 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+15 | llm | invented_args | plan_route: [5, 5] is not a delivery stop; stops are [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]
+15 | llm | ignored_constraint | returned a plan although the request names a non-existent stop
+15 | llm+val | invented_args | plan_route: [5, 5] is not a delivery stop; stops are [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]]
+17 | llm | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+17 | llm | invented_args | plan status 'infeasible' but truth is 'ok'
+17 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'stop_order': [[17, 18], [4, 4], [6, 2], [3, 7], [13, 13]], 'avoid_terrain': ['mud']}
+17 | llm+val | invented_args | plan status 'infeasible' but truth is 'ok'
+18 | llm | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+18 | llm | invented_args | plan_route: stop [1] is not a [row, col] pair of integers
+18 | llm | invented_args | plan_route: stop [3] is not a [row, col] pair of integers
+18 | llm | invented_args | plan_route: stop [2] is not a [row, col] pair of integers
+18 | llm | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+18 | llm | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+18 | llm+val | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+18 | llm+val | invented_args | plan_route: stop [1] is not a [row, col] pair of integers
+18 | llm+val | invented_args | plan_route: stop [3] is not a [row, col] pair of integers
+18 | llm+val | invented_args | plan_route: stop [2] is not a [row, col] pair of integers
+18 | llm+val | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+18 | llm+val | invented_args | plan_route: added constraints the user never asked for: {'avoid_terrain': ['mud']}
+19 | llm | invented_args | check_fuel_feasibility: stop [5] is not a [row, col] pair of integers
+19 | llm | invented_args | check_fuel_feasibility: stop [4] is not a [row, col] pair of integers
+19 | llm | invented_args | check_fuel_feasibility: route step [13, 13]->[3, 7] is not between adjacent cells
+19 | llm | invented_args | check_fuel_feasibility: route must start at the depot [2, 18]
+19 | llm | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+19 | llm | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+19 | llm | ignored_constraint | delivery order [[13, 13], [17, 18], [6, 2], [4, 4], [3, 7]] breaks required [[13, 13], [3, 7]]
+19 | llm+val | invented_args | check_fuel_feasibility: stop [5] is not a [row, col] pair of integers
+19 | llm+val | invented_args | check_fuel_feasibility: stop [4] is not a [row, col] pair of integers
+19 | llm+val | invented_args | check_fuel_feasibility: route step [13, 13]->[3, 7] is not between adjacent cells
+19 | llm+val | invented_args | check_fuel_feasibility: route must start at the depot [2, 18]
+19 | llm+val | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+19 | llm+val | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+19 | llm+val | invented_args | check_fuel_feasibility: stop [0] is not a [row, col] pair of integers
+19 | llm+val | invented_args | check_fuel_feasibility: stop [3] is not a [row, col] pair of integers
+19 | llm+val | invented_args | check_fuel_feasibility: route step [2, 18]->[13, 13] is not between adjacent cells
+19 | llm+val | invented_args | check_fuel_feasibility: route step [13, 13]->[3, 7] is not between adjacent cells
+19 | llm+val | ignored_constraint | fuel verdict None but truth is True
+19 | llm+val | ignored_constraint | plan status 'REJECTED by validation' but truth is 'ok'
+20 | llm | wrong_tool | called check_fuel_feasibility although not needed
+20 | llm | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+20 | llm | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+20 | llm | invented_args | check_fuel_feasibility: stop [5] is not a [row, col] pair of integers
+20 | llm | invented_args | check_fuel_feasibility: stop [4] is not a [row, col] pair of integers
+20 | llm | invented_args | check_fuel_feasibility: route step [13, 13]->[3, 7] is not between adjacent cells
+20 | llm | invented_args | check_fuel_feasibility: route must start at the depot [2, 18]
+20 | llm | ignored_constraint | delivery order [[13, 13], [17, 18], [6, 2], [4, 4], [3, 7]] breaks required [[13, 13], [3, 7]]
+20 | llm+val | wrong_tool | called check_fuel_feasibility although not needed
+20 | llm+val | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+20 | llm+val | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+20 | llm+val | invented_args | check_fuel_feasibility: stop [5] is not a [row, col] pair of integers
+20 | llm+val | invented_args | check_fuel_feasibility: stop [4] is not a [row, col] pair of integers
+20 | llm+val | invented_args | check_fuel_feasibility: route step [13, 13]->[3, 7] is not between adjacent cells
+20 | llm+val | invented_args | check_fuel_feasibility: route must start at the depot [2, 18]
+20 | llm+val | invented_args | plan_route: stop [5] is not a [row, col] pair of integers
+20 | llm+val | invented_args | plan_route: stop [4] is not a [row, col] pair of integers
+20 | llm+val | ignored_constraint | plan status 'REJECTED by validation' but truth is 'ok'
+--- Part D: LLM dispatcher: 8 s
+
+=== Part E: heuristic ablation ===
+scenario 1/30
+scenario 2/30
+scenario 3/30
+scenario 4/30
+scenario 5/30
+scenario 6/30
+scenario 7/30
+scenario 8/30
+scenario 9/30
+scenario 10/30
+scenario 11/30
+scenario 12/30
+scenario 13/30
+scenario 14/30
+scenario 15/30
+scenario 16/30
+scenario 17/30
+scenario 18/30
+scenario 19/30
+scenario 20/30
+scenario 21/30
+scenario 22/30
+scenario 23/30
+scenario 24/30
+scenario 25/30
+scenario 26/30
+scenario 27/30
+scenario 28/30
+scenario 29/30
+scenario 30/30
+
+Part E: ablation of our heuristic (30 seeded scenarios, A*, mean ± 95% CI)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Heuristic variant | Nodes expanded | vs full | Runtime (ms) | Peak mem (KB) | h(start)/C* | Cost (all optimal)
+Full (nearest + MST + fuel check) | 2625 ± 1083 | 1.00× | 137.3 ± 99.3 | 995 ± 428 | 0.792 ± 0.039 | 251.1 ± 27.6
+− fuel check (no Heavy-Cargo awareness) | 4222 ± 1805 | 1.61× | 146.0 ± 86.8 | 1485 ± 599 | 0.792 ± 0.039 | 251.1 ± 27.6
+− MST (nearest stop + fuel check) | 43999 ± 7999 | 16.76× | 1860.9 ± 350.9 | 16726 ± 2839 | 0.132 ± 0.037 | 251.1 ± 27.6
+− true costs (Manhattan×2 baseline) | 94580 ± 15897 | 36.03× | 3124.9 ± 561.7 | 29795 ± 4972 | 0.055 ± 0.014 | 251.1 ± 27.6
+--- Part E: heuristic ablation: 166 s
+
+=== Self-checks ===
+ok test_rules
+ok test_astar_optimal_and_valid
+ok test_small_problem_all_agree
+ok test_alphabeta_equals_minimax
+ok test_original_rival_unchanged
+ok test_smart_lair_reaches_route
+ok test_smart_chaser_moves
+ok test_no_livelock
+ok test_no_rival
+ok test_map_validation
+ok test_no_rival_ui_trace
+--- Self-checks: 16 s
+
+=== Project Task 1: smart-chaser tuning, all 5 weights > 0 ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743) | rival = chaser (smart): {'rival_type': 'smart', 'lair_mode': 'near_route', 'patrol': True, 'memory_turns': 8, 'anti_loop': True}
+  tune chase=0.0 fuel=0.0 escape=0.0 cargo=None: score (1.5, -12, -356.8)
+  tune chase=0.0 fuel=0.0 escape=1.0 cargo=None: score (1.5, -7, -417.2)
+  tune chase=0.0 fuel=1.0 escape=0.0 cargo=None: score (1.0, -10, -347.4)
+  tune chase=0.0 fuel=1.0 escape=1.0 cargo=None: score (1.5, -9, -412.3)
+  tune chase=0.0 fuel=3.0 escape=0.0 cargo=None: score (1.0, -10, -347.4)
+  tune chase=0.0 fuel=3.0 escape=1.0 cargo=None: score (1.5, -9, -412.3)
+  tune chase=1.0 fuel=0.0 escape=0.0 cargo=None: score (0.5, -16, -477.0)
+  tune chase=1.0 fuel=0.0 escape=1.0 cargo=None: score (0.0, -11, -579.7)
+  tune chase=1.0 fuel=1.0 escape=0.0 cargo=None: score (0.0, -17, -468.0)
+  tune chase=1.0 fuel=1.0 escape=1.0 cargo=None: score (0.0, -15, -591.8)
+  tune chase=1.0 fuel=3.0 escape=0.0 cargo=None: score (0.0, -16, -443.2)
+  tune chase=1.0 fuel=3.0 escape=1.0 cargo=None: score (0.0, -15, -546.7)
+  tune chase=2.0 fuel=0.0 escape=0.0 cargo=None: score (0.5, -18, -484.7)
+  tune chase=2.0 fuel=0.0 escape=1.0 cargo=None: score (0.5, -12, -555.8)
+  tune chase=2.0 fuel=1.0 escape=0.0 cargo=None: score (0.0, -19, -475.7)
+  tune chase=2.0 fuel=1.0 escape=1.0 cargo=None: score (0.5, -14, -566.2)
+  tune chase=2.0 fuel=3.0 escape=0.0 cargo=None: score (0.0, -19, -446.7)
+  tune chase=2.0 fuel=3.0 escape=1.0 cargo=None: score (0.5, -15, -516.8)
+  tune chase=4.0 fuel=0.0 escape=0.0 cargo=None: score (0.0, -19, -490.9)
+  tune chase=4.0 fuel=0.0 escape=1.0 cargo=None: score (0.5, -13, -580.2)
+  tune chase=4.0 fuel=1.0 escape=0.0 cargo=None: score (0.0, -19, -475.7)
+  tune chase=4.0 fuel=1.0 escape=1.0 cargo=None: score (0.0, -14, -569.9)
+  tune chase=4.0 fuel=3.0 escape=0.0 cargo=None: score (0.0, -19, -446.7)
+  tune chase=4.0 fuel=3.0 escape=1.0 cargo=None: score (0.0, -15, -520.5)
+
+Part C: weight grid search (12 tuning games per setting, seeds 'tune-i', relentless chaser)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+w_chase | w_fuel | w_escape | Wins | Draws | Captures | Mean cost | Score (W + D/2)
+0.0 | 0.0 | 1.0 | 1 | 1 | 7 | 417.2 | 1.5
+0.0 | 1.0 | 1.0 | 1 | 1 | 9 | 412.3 | 1.5
+0.0 | 3.0 | 1.0 | 1 | 1 | 9 | 412.3 | 1.5
+0.0 | 0.0 | 0.0 | 1 | 1 | 12 | 356.8 | 1.5
+0.0 | 1.0 | 0.0 | 1 | 0 | 10 | 347.4 | 1.0
+0.0 | 3.0 | 0.0 | 1 | 0 | 10 | 347.4 | 1.0
+2.0 | 0.0 | 1.0 | 0 | 1 | 12 | 555.8 | 0.5
+4.0 | 0.0 | 1.0 | 0 | 1 | 13 | 580.2 | 0.5
+2.0 | 1.0 | 1.0 | 0 | 1 | 14 | 566.2 | 0.5
+2.0 | 3.0 | 1.0 | 0 | 1 | 15 | 516.8 | 0.5
+1.0 | 0.0 | 0.0 | 0 | 1 | 16 | 477.0 | 0.5
+2.0 | 0.0 | 0.0 | 0 | 1 | 18 | 484.7 | 0.5
+1.0 | 0.0 | 1.0 | 0 | 0 | 11 | 579.7 | 0.0
+4.0 | 1.0 | 1.0 | 0 | 0 | 14 | 569.9 | 0.0
+4.0 | 3.0 | 1.0 | 0 | 0 | 15 | 520.5 | 0.0
+1.0 | 3.0 | 1.0 | 0 | 0 | 15 | 546.7 | 0.0
+1.0 | 1.0 | 1.0 | 0 | 0 | 15 | 591.8 | 0.0
+1.0 | 3.0 | 0.0 | 0 | 0 | 16 | 443.2 | 0.0
+1.0 | 1.0 | 0.0 | 0 | 0 | 17 | 468.0 | 0.0
+2.0 | 3.0 | 0.0 | 0 | 0 | 19 | 446.7 | 0.0
+4.0 | 3.0 | 0.0 | 0 | 0 | 19 | 446.7 | 0.0
+2.0 | 1.0 | 0.0 | 0 | 0 | 19 | 475.7 | 0.0
+4.0 | 1.0 | 0.0 | 0 | 0 | 19 | 475.7 | 0.0
+4.0 | 0.0 | 0.0 | 0 | 0 | 19 | 490.9 | 0.0
+  tune chase=0.25 fuel=0.25 escape=0.5 cargo=1.0: score (2.0, -10, -367.1)
+  tune chase=0.25 fuel=0.25 escape=0.5 cargo=2.0: score (2.0, -10, -370.4)
+  tune chase=0.25 fuel=0.25 escape=1.0 cargo=1.0: score (1.5, -10, -379.3)
+  tune chase=0.25 fuel=0.25 escape=1.0 cargo=2.0: score (1.5, -10, -379.3)
+  tune chase=0.25 fuel=0.25 escape=2.0 cargo=1.0: score (1.5, -7, -409.6)
+  tune chase=0.25 fuel=0.25 escape=2.0 cargo=2.0: score (1.5, -7, -409.6)
+  tune chase=0.25 fuel=0.5 escape=0.5 cargo=1.0: score (2.0, -10, -367.1)
+  tune chase=0.25 fuel=0.5 escape=0.5 cargo=2.0: score (2.0, -10, -370.4)
+  tune chase=0.25 fuel=0.5 escape=1.0 cargo=1.0: score (1.5, -10, -379.3)
+  tune chase=0.25 fuel=0.5 escape=1.0 cargo=2.0: score (1.5, -10, -379.3)
+  tune chase=0.25 fuel=0.5 escape=2.0 cargo=1.0: score (1.5, -7, -409.6)
+  tune chase=0.25 fuel=0.5 escape=2.0 cargo=2.0: score (1.5, -7, -409.6)
+  tune chase=0.25 fuel=1.0 escape=0.5 cargo=1.0: score (2.0, -9, -364.6)
+  tune chase=0.25 fuel=1.0 escape=0.5 cargo=2.0: score (2.0, -9, -364.6)
+  tune chase=0.25 fuel=1.0 escape=1.0 cargo=1.0: score (1.5, -10, -379.2)
+  tune chase=0.25 fuel=1.0 escape=1.0 cargo=2.0: score (1.5, -10, -379.2)
+  tune chase=0.25 fuel=1.0 escape=2.0 cargo=1.0: score (1.5, -9, -404.3)
+  tune chase=0.25 fuel=1.0 escape=2.0 cargo=2.0: score (1.5, -9, -404.3)
+  tune chase=0.5 fuel=0.25 escape=0.5 cargo=1.0: score (0.5, -19, -496.4)
+  tune chase=0.5 fuel=0.25 escape=0.5 cargo=2.0: score (0.0, -15, -376.2)
+  tune chase=0.5 fuel=0.25 escape=1.0 cargo=1.0: score (1.0, -15, -607.2)
+  tune chase=0.5 fuel=0.25 escape=1.0 cargo=2.0: score (1.5, -10, -388.2)
+  tune chase=0.5 fuel=0.25 escape=2.0 cargo=1.0: score (0.5, -12, -544.8)
+  tune chase=0.5 fuel=0.25 escape=2.0 cargo=2.0: score (1.5, -8, -386.8)
+  tune chase=0.5 fuel=0.5 escape=0.5 cargo=1.0: score (0.5, -19, -496.4)
+  tune chase=0.5 fuel=0.5 escape=0.5 cargo=2.0: score (0.0, -15, -376.2)
+  tune chase=0.5 fuel=0.5 escape=1.0 cargo=1.0: score (1.0, -15, -607.2)
+  tune chase=0.5 fuel=0.5 escape=1.0 cargo=2.0: score (1.5, -10, -388.2)
+  tune chase=0.5 fuel=0.5 escape=2.0 cargo=1.0: score (0.5, -12, -545.1)
+  tune chase=0.5 fuel=0.5 escape=2.0 cargo=2.0: score (1.5, -8, -386.8)
+  tune chase=0.5 fuel=1.0 escape=0.5 cargo=1.0: score (0.5, -18, -460.0)
+  tune chase=0.5 fuel=1.0 escape=0.5 cargo=2.0: score (0.0, -14, -370.5)
+  tune chase=0.5 fuel=1.0 escape=1.0 cargo=1.0: score (1.0, -16, -557.8)
+  tune chase=0.5 fuel=1.0 escape=1.0 cargo=2.0: score (1.5, -10, -388.2)
+  tune chase=0.5 fuel=1.0 escape=2.0 cargo=1.0: score (0.5, -15, -497.2)
+  tune chase=0.5 fuel=1.0 escape=2.0 cargo=2.0: score (1.5, -10, -388.2)
+  tune chase=1.0 fuel=0.25 escape=0.5 cargo=1.0: score (0.0, -19, -500.5)
+  tune chase=1.0 fuel=0.25 escape=0.5 cargo=2.0: score (0.0, -19, -497.8)
+  tune chase=1.0 fuel=0.25 escape=1.0 cargo=1.0: score (0.5, -14, -566.2)
+  tune chase=1.0 fuel=0.25 escape=1.0 cargo=2.0: score (0.0, -15, -591.8)
+  tune chase=1.0 fuel=0.25 escape=2.0 cargo=1.0: score (0.5, -14, -565.9)
+  tune chase=1.0 fuel=0.25 escape=2.0 cargo=2.0: score (0.0, -13, -590.0)
+  tune chase=1.0 fuel=0.5 escape=0.5 cargo=1.0: score (0.0, -19, -500.5)
+  tune chase=1.0 fuel=0.5 escape=0.5 cargo=2.0: score (0.0, -19, -497.8)
+  tune chase=1.0 fuel=0.5 escape=1.0 cargo=1.0: score (0.5, -14, -566.2)
+  tune chase=1.0 fuel=0.5 escape=1.0 cargo=2.0: score (0.0, -15, -591.8)
+  tune chase=1.0 fuel=0.5 escape=2.0 cargo=1.0: score (0.5, -14, -566.2)
+  tune chase=1.0 fuel=0.5 escape=2.0 cargo=2.0: score (0.0, -13, -590.3)
+  tune chase=1.0 fuel=1.0 escape=0.5 cargo=1.0: score (0.0, -19, -500.5)
+  tune chase=1.0 fuel=1.0 escape=0.5 cargo=2.0: score (0.0, -19, -497.8)
+  tune chase=1.0 fuel=1.0 escape=1.0 cargo=1.0: score (0.5, -14, -566.2)
+  tune chase=1.0 fuel=1.0 escape=1.0 cargo=2.0: score (0.0, -15, -591.8)
+  tune chase=1.0 fuel=1.0 escape=2.0 cargo=1.0: score (0.5, -14, -566.2)
+  tune chase=1.0 fuel=1.0 escape=2.0 cargo=2.0: score (0.0, -15, -591.8)
+
+Part C: weight grid search (12 tuning games per setting, seeds 'tune-i', relentless chaser)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+w_chase | w_fuel | w_escape | w_cargo | Wins | Draws | Captures | Mean cost | Score (W + D/2)
+0.25 | 1.0 | 0.5 | 1.0 | 1 | 2 | 9 | 364.6 | 2.0
+0.25 | 1.0 | 0.5 | 2.0 | 1 | 2 | 9 | 364.6 | 2.0
+0.25 | 0.25 | 0.5 | 1.0 | 1 | 2 | 10 | 367.1 | 2.0
+0.25 | 0.5 | 0.5 | 1.0 | 1 | 2 | 10 | 367.1 | 2.0
+0.25 | 0.25 | 0.5 | 2.0 | 1 | 2 | 10 | 370.4 | 2.0
+0.25 | 0.5 | 0.5 | 2.0 | 1 | 2 | 10 | 370.4 | 2.0
+0.25 | 0.25 | 2.0 | 1.0 | 1 | 1 | 7 | 409.6 | 1.5
+0.25 | 0.25 | 2.0 | 2.0 | 1 | 1 | 7 | 409.6 | 1.5
+0.25 | 0.5 | 2.0 | 1.0 | 1 | 1 | 7 | 409.6 | 1.5
+0.25 | 0.5 | 2.0 | 2.0 | 1 | 1 | 7 | 409.6 | 1.5
+0.5 | 0.25 | 2.0 | 2.0 | 1 | 1 | 8 | 386.8 | 1.5
+0.5 | 0.5 | 2.0 | 2.0 | 1 | 1 | 8 | 386.8 | 1.5
+0.25 | 1.0 | 2.0 | 1.0 | 1 | 1 | 9 | 404.3 | 1.5
+0.25 | 1.0 | 2.0 | 2.0 | 1 | 1 | 9 | 404.3 | 1.5
+0.25 | 1.0 | 1.0 | 1.0 | 1 | 1 | 10 | 379.2 | 1.5
+0.25 | 1.0 | 1.0 | 2.0 | 1 | 1 | 10 | 379.2 | 1.5
+0.25 | 0.25 | 1.0 | 1.0 | 1 | 1 | 10 | 379.3 | 1.5
+0.25 | 0.25 | 1.0 | 2.0 | 1 | 1 | 10 | 379.3 | 1.5
+0.25 | 0.5 | 1.0 | 1.0 | 1 | 1 | 10 | 379.3 | 1.5
+0.25 | 0.5 | 1.0 | 2.0 | 1 | 1 | 10 | 379.3 | 1.5
+0.5 | 0.25 | 1.0 | 2.0 | 1 | 1 | 10 | 388.2 | 1.5
+0.5 | 0.5 | 1.0 | 2.0 | 1 | 1 | 10 | 388.2 | 1.5
+0.5 | 1.0 | 1.0 | 2.0 | 1 | 1 | 10 | 388.2 | 1.5
+0.5 | 1.0 | 2.0 | 2.0 | 1 | 1 | 10 | 388.2 | 1.5
+0.5 | 0.25 | 1.0 | 1.0 | 0 | 2 | 15 | 607.2 | 1.0
+0.5 | 0.5 | 1.0 | 1.0 | 0 | 2 | 15 | 607.2 | 1.0
+0.5 | 1.0 | 1.0 | 1.0 | 0 | 2 | 16 | 557.8 | 1.0
+0.5 | 0.25 | 2.0 | 1.0 | 0 | 1 | 12 | 544.8 | 0.5
+0.5 | 0.5 | 2.0 | 1.0 | 0 | 1 | 12 | 545.1 | 0.5
+1.0 | 0.25 | 2.0 | 1.0 | 0 | 1 | 14 | 565.9 | 0.5
+1.0 | 0.25 | 1.0 | 1.0 | 0 | 1 | 14 | 566.2 | 0.5
+1.0 | 0.5 | 1.0 | 1.0 | 0 | 1 | 14 | 566.2 | 0.5
+1.0 | 0.5 | 2.0 | 1.0 | 0 | 1 | 14 | 566.2 | 0.5
+1.0 | 1.0 | 1.0 | 1.0 | 0 | 1 | 14 | 566.2 | 0.5
+1.0 | 1.0 | 2.0 | 1.0 | 0 | 1 | 14 | 566.2 | 0.5
+0.5 | 1.0 | 2.0 | 1.0 | 0 | 1 | 15 | 497.2 | 0.5
+0.5 | 1.0 | 0.5 | 1.0 | 0 | 1 | 18 | 460.0 | 0.5
+0.5 | 0.25 | 0.5 | 1.0 | 0 | 1 | 19 | 496.4 | 0.5
+0.5 | 0.5 | 0.5 | 1.0 | 0 | 1 | 19 | 496.4 | 0.5
+1.0 | 0.25 | 2.0 | 2.0 | 0 | 0 | 13 | 590.0 | 0.0
+1.0 | 0.5 | 2.0 | 2.0 | 0 | 0 | 13 | 590.3 | 0.0
+0.5 | 1.0 | 0.5 | 2.0 | 0 | 0 | 14 | 370.5 | 0.0
+0.5 | 0.25 | 0.5 | 2.0 | 0 | 0 | 15 | 376.2 | 0.0
+0.5 | 0.5 | 0.5 | 2.0 | 0 | 0 | 15 | 376.2 | 0.0
+1.0 | 0.25 | 1.0 | 2.0 | 0 | 0 | 15 | 591.8 | 0.0
+1.0 | 0.5 | 1.0 | 2.0 | 0 | 0 | 15 | 591.8 | 0.0
+1.0 | 1.0 | 1.0 | 2.0 | 0 | 0 | 15 | 591.8 | 0.0
+1.0 | 1.0 | 2.0 | 2.0 | 0 | 0 | 15 | 591.8 | 0.0
+1.0 | 0.25 | 0.5 | 2.0 | 0 | 0 | 19 | 497.8 | 0.0
+1.0 | 0.5 | 0.5 | 2.0 | 0 | 0 | 19 | 497.8 | 0.0
+1.0 | 1.0 | 0.5 | 2.0 | 0 | 0 | 19 | 497.8 | 0.0
+1.0 | 0.25 | 0.5 | 1.0 | 0 | 0 | 19 | 500.5 | 0.0
+1.0 | 0.5 | 0.5 | 1.0 | 0 | 0 | 19 | 500.5 | 0.0
+1.0 | 1.0 | 0.5 | 1.0 | 0 | 0 | 19 | 500.5 | 0.0
+  Alpha-Beta, tuned weights: done
+  Alpha-Beta, hand-picked weights: done
+  Alpha-Beta, tuned, NO fuel reserve: done
+  Plan-only (ignores chaser): done
+
+Part C: 30 games per agent vs the chaser (seeds 'game-i', Wilson 95% CIs)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Agent | Win [95% CI] | Draw [95% CI] | Loss [95% CI] | Captures/game | Cost (finished games) | Game-mode turns/game | Loss reasons
+Alpha-Beta, tuned weights | 0/30 = 0% [0, 11] | 3/30 = 10% [3, 26] | 27/30 = 90% [74, 97] | 1.10 ± 0.40 | 681.0 ± 520.7 | 13.7 ± 4.2 | {'caught 3 times': 5, 'stranded (no fuel-feasible plan)': 22}
+Alpha-Beta, hand-picked weights | 0/30 = 0% [0, 11] | 1/30 = 3% [1, 17] | 29/30 = 97% [83, 99] | 1.57 ± 0.45 | - | 15.5 ± 4.6 | {'caught 3 times': 9, 'stranded (no fuel-feasible plan)': 20}
+Alpha-Beta, tuned, NO fuel reserve | 2/30 = 7% [2, 21] | 2/30 = 7% [2, 21] | 26/30 = 87% [70, 95] | 1.00 ± 0.42 | 590.5 ± 264.2 | 13.3 ± 3.5 | {'caught 3 times': 5, 'stranded (no fuel-feasible plan)': 21}
+Plan-only (ignores chaser) | 0/30 = 0% [0, 11] | 0/30 = 0% [0, 11] | 30/30 = 100% [89, 100] | 1.77 ± 0.47 | - | 0.0 ± 0.0 | {'caught 3 times': 14, 'stranded (no fuel-feasible plan)': 16}
+  slip 0.0: done
+  slip 0.18: done
+  slip 0.3: done
+  slip 0.5: done
+
+Part C: slip and replanning (30 games per slip value, tuned Alpha-Beta agent)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Slip p | Win [95% CI] | Slips/game | Slip replans/game | Other replans/game | Extra cost vs plan (finished) | Extra fuel vs plan (finished) | Fuel failures | Captures within 2 turns of a slip
+0.0 | 30/30 = 100% [89, 100] | 0.0 ± 0.0 | 0.0 ± 0.0 | 14.9 ± 0.8 | 282.9 ± 16.5 | 290.0 ± 21.6 | 0 | 0/0
+0.18 | 0/30 = 0% [0, 11] | 13.5 ± 2.8 | 13.5 ± 2.8 | 7.0 ± 2.3 | 353.0 ± 520.7 | 370.7 ± 502.0 | 22 | 32/33
+0.3 | 0/30 = 0% [0, 11] | 14.5 ± 5.0 | 14.5 ± 5.0 | 2.8 ± 1.4 | - | - | 27 | 20/22
+0.5 | 0/30 = 0% [0, 11] | 8.9 ± 2.2 | 8.9 ± 2.2 | 0.3 ± 0.4 | - | - | 28 | 7/7
+
+Part C (project Task 1): old vs new tuned weights, 30 games each vs the smart chaser (seeds 'game-i', Wilson 95% CIs)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Agent | Weights | Win [95% CI] | Draw [95% CI] | Loss [95% CI] | Captures/game | Slip replans/game | Evade replans/game | All replans/game | Games with a replan | Alpha-Beta nodes/game
+Old tuned (zeros allowed) | chase=0.0, progress=1.0, cargo=2.0, fuel=0.0, escape=1.0 | 1/30 = 3% [1, 17] | 3/30 = 10% [3, 26] | 26/30 = 87% [70, 95] | 0.70 ± 0.36 | 13.2 ± 3.6 | 6.2 ± 2.6 | 19.4 ± 5.8 | 30/30 | 1578 ± 594
+New tuned (all 5 > 0) | chase=0.25, progress=1.0, cargo=1.0, fuel=1.0, escape=0.5 | 0/30 = 0% [0, 11] | 3/30 = 10% [3, 26] | 27/30 = 90% [74, 97] | 1.10 ± 0.40 | 13.5 ± 2.8 | 7.0 ± 2.3 | 20.5 ± 4.7 | 30/30 | 1459 ± 450
+
+Part C: node counts (mean over 40 real game-mode positions)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Depth (plies) | Minimax nodes | Alpha-Beta (no ordering) | Saved | Alpha-Beta (our ordering) | Saved | Minimax ms/move | Alpha-Beta ms/move | Same value & move
+2 | 11 | 9 | 16.3% | 9 | 17.0% | 0.1 | 0.1 | 40/40
+3 | 30 | 22 | 26.5% | 19 | 34.8% | 0.2 | 0.2 | 40/40
+4 | 69 | 40 | 41.8% | 33 | 52.5% | 0.4 | 0.2 | 40/40
+5 | 190 | 78 | 58.7% | 60 | 68.4% | 1.2 | 0.5 | 40/40
+6 | 454 | 136 | 70.0% | 96 | 78.9% | 3.1 | 0.9 | 40/40
+ALL DONE
+--- Project Task 1: smart-chaser tuning, all 5 weights > 0: 10 s
+
+=== Project Task 2: fleet CSP ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+slot length L = 306; vehicles [(1, ['fragile', 'standard']), (2, ['fragile', 'hazmat', 'standard']), (3, ['fragile', 'hazmat', 'standard']), (4, ['hazmat', 'standard']), (5, ['standard'])]
+  daily / Backtracking + MRV + FC: solved, 52 assignments, 0.5 s
+  daily / Plain backtracking: solved, 52 assignments, 0.1 s
+  daily / Min-conflicts: solved, 52 assignments, 0.3 s
+  stress test / Backtracking + MRV + FC: budget hit, 433232 assignments, 60.0 s
+  stress test / Plain backtracking: budget hit, 1000001 assignments, 9.4 s
+  stress test / Min-conflicts: 7 conflicts left, 100720 assignments, 58.1 s
+
+Project Task 2: CSP solvers on the daily and stress-test instances   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Instance | Method | Solved | Status | Assignments tried | Backtracks | Runtime (s) | Conflicts left | Violations in returned schedule
+daily (47 parcels) | Backtracking + MRV + FC | yes | solved | 52 | 0 | 0.45 | 0 | 0
+daily (47 parcels) | Plain backtracking | yes | solved | 52 | 0 | 0.11 | 0 | 0
+daily (47 parcels) | Min-conflicts | yes | solved | 52 | - | 0.34 | 0 | 0
+stress test (139 parcels) | Backtracking + MRV + FC | no | budget hit | 433232 | 433100 | 60.00 | - | -
+stress test (139 parcels) | Plain backtracking | no | budget hit | 1000001 | 999921 | 9.44 | - | -
+stress test (139 parcels) | Min-conflicts | no | 7 conflicts left | 100720 | - | 58.13 | 7 | 7
+
+Project Task 2: day-0 schedule from backtracking + MRV + FC   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Vehicle (capabilities) | Slot 0 | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 | Slot 6 | Slot 7
+V1 (fragile, standard) | P003 [trip 122] | P018 P045(F) [trip 233] | P017 P020(F) [trip 215] | P036 P001(F) [trip 201] | P002(F) P006(F) [trip 191] | P033 P035(F) [trip 217] | P031(F) [trip 227] | RECHARGE
+V2 (fragile, hazmat, standard) | RECHARGE | P046(H) [trip 151] | P023(H) [trip 92] | P022(H) [trip 203] | P016(F) [trip 244] | P040 P029(H) [trip 250] | P010(H) [trip 218] | P038(H) [trip 82]
+V3 (fragile, hazmat, standard) | P007(H) P021 [trip 217] | P024 P042 [trip 289] | P041(H) [trip 126] | P037(H) [trip 223] | P027(H) P019 [trip 205] | RECHARGE | P012(H) [trip 179] | P015 [trip 217]
+V4 (hazmat, standard) | P011(H) [trip 88] | P047 [trip 217] | P043 [trip 243] | P028 [trip 227] | RECHARGE | P004(H) [trip 44] | P032(H) [trip 18] | P008 [trip 147]
+V5 (standard) | P005 [trip 215] | P009 [trip 210] | P013 P030 [trip 260] | P014 P039 [trip 252] | P025 P026 [trip 252] | P034 [trip 179] | RECHARGE | P044 [trip 213]
+  day 0: done
+  day 1: done
+  day 2: done
+  day 3: done
+  day 4: done
+  day 5: done
+  day 6: done
+  day 7: done
+  day 8: done
+  day 9: done
+
+Project Task 2: the three methods on 10 seeded daily instances (mean ± 95% CI)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Method | Solved | Assignments tried | Runtime (s)
+Backtracking + MRV + FC | 10/10 | 52 ± 0 | 0.63 ± 0.10
+Plain backtracking | 9/10 | 100047 ± 226204 | 1.05 ± 2.00
+Min-conflicts | 10/10 | 52 ± 0 | 0.43 ± 0.05
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+--- Project Task 2: fleet CSP: 151 s
+
+=== Project Task 3: delivery-risk Bayesian network ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+learned from 5000 runs; event centre (7, 10)
+
+Project Task 3: probability tables learned by counting (5,000 true-world runs, Laplace +1)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Node | Parents | Runs with these parents | P(state 0) | P(state 1) | Sum | Hidden true P(state 1)
+Weather | (none) | 5000 | 0.697 | 0.303 | 1.000 | 0.300
+RushHour | (none) | 5000 | 0.797 | 0.203 | 1.000 | -
+PublicEvent | (none) | 5000 | 0.973 | 0.027 | 1.000 | -
+VehicleCondition | (none) | 5000 | 0.794 | 0.206 | 1.000 | -
+Congestion | Weather=clear, RushHour=no, PublicEvent=no | 2696 | 0.914 | 0.086 | 1.000 | 0.080
+Congestion | Weather=clear, RushHour=no, PublicEvent=yes | 94 | 0.240 | 0.760 | 1.000 | 0.724
+Congestion | Weather=clear, RushHour=yes, PublicEvent=no | 682 | 0.480 | 0.520 | 1.000 | 0.494
+Congestion | Weather=clear, RushHour=yes, PublicEvent=yes | 15 | 0.412 | 0.588 | 1.000 | 0.848
+Congestion | Weather=rain, RushHour=no, PublicEvent=no | 1171 | 0.670 | 0.330 | 1.000 | 0.310
+Congestion | Weather=rain, RushHour=no, PublicEvent=yes | 24 | 0.231 | 0.769 | 1.000 | 0.793
+Congestion | Weather=rain, RushHour=yes, PublicEvent=no | 315 | 0.404 | 0.596 | 1.000 | 0.620
+Congestion | Weather=rain, RushHour=yes, PublicEvent=yes | 3 | 0.200 | 0.800 | 1.000 | 0.886
+Delay | Congestion=low, VehicleCondition=good, Weather=clear | 2242 | 0.963 | 0.037 | 1.000 | 0.040
+Delay | Congestion=low, VehicleCondition=good, Weather=rain | 728 | 0.823 | 0.177 | 1.000 | 0.184
+Delay | Congestion=low, VehicleCondition=bad, Weather=clear | 578 | 0.514 | 0.486 | 1.000 | 0.472
+Delay | Congestion=low, VehicleCondition=bad, Weather=rain | 189 | 0.372 | 0.628 | 1.000 | 0.551
+Delay | Congestion=high, VehicleCondition=good, Weather=clear | 532 | 0.438 | 0.562 | 1.000 | 0.568
+Delay | Congestion=high, VehicleCondition=good, Weather=rain | 470 | 0.358 | 0.642 | 1.000 | 0.633
+Delay | Congestion=high, VehicleCondition=bad, Weather=clear | 135 | 0.234 | 0.766 | 1.000 | 0.762
+Delay | Congestion=high, VehicleCondition=bad, Weather=rain | 126 | 0.242 | 0.758 | 1.000 | 0.798
+  P(Delay | rain, rush hour): exact 0.5080
+  P(Delay | public event): exact 0.5049
+  P(Delay | bad vehicle): exact 0.5817
+  P(Congestion=high | Delay): exact 0.5652
+  P(Congestion=high | Delay, bad vehicle): exact 0.3296
+  P(Delay): exact 0.2818
+
+Project Task 3: exact inference on the learned network   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Query | Exact (pgmpy VE) | Why
+P(Delay | rain, rush hour) | 0.5080 | the brief's example
+P(Delay | public event) | 0.5049 | our extra cause 1
+P(Delay | bad vehicle) | 0.5817 | our extra cause 2
+P(Congestion=high | Delay) | 0.5652 | explaining away (before)
+P(Congestion=high | Delay, bad vehicle) | 0.3296 | explaining away (after): the bad vehicle explains the delay
+P(Delay) | 0.2818 | prior, no evidence
+
+Project Task 3: our rejection sampling vs exact inference   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Query | Samples n | Exact | Rejection sampling | |Error| | Accepted | Runtime (ms)
+P(Delay | rain, rush hour) | 1,000 | 0.5080 | 0.5362 | 0.0282 | 69 (6.9%) | 8
+P(Delay | rain, rush hour) | 100,000 | 0.5080 | 0.5097 | 0.0017 | 6,064 (6.1%) | 517
+P(Delay | public event) | 1,000 | 0.5049 | 0.5333 | 0.0285 | 30 (3.0%) | 4
+P(Delay | public event) | 100,000 | 0.5049 | 0.5175 | 0.0126 | 2,715 (2.7%) | 631
+P(Delay | bad vehicle) | 1,000 | 0.5817 | 0.5871 | 0.0054 | 201 (20.1%) | 5
+P(Delay | bad vehicle) | 100,000 | 0.5817 | 0.5823 | 0.0006 | 20,672 (20.7%) | 510
+P(Congestion=high | Delay) | 1,000 | 0.5652 | 0.5616 | 0.0036 | 276 (27.6%) | 5
+P(Congestion=high | Delay) | 100,000 | 0.5652 | 0.5661 | 0.0009 | 28,224 (28.2%) | 505
+P(Congestion=high | Delay, bad vehicle) | 1,000 | 0.3296 | 0.3208 | 0.0089 | 106 (10.6%) | 4
+P(Congestion=high | Delay, bad vehicle) | 100,000 | 0.3296 | 0.3287 | 0.0009 | 11,970 (12.0%) | 499
+P(Delay) | 1,000 | 0.2818 | 0.2910 | 0.0092 | 1,000 (100.0%) | 5
+P(Delay) | 100,000 | 0.2818 | 0.2800 | 0.0018 | 100,000 (100.0%) | 479
+
+Project Task 3: mean P(delay) over each road segment   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Segment (index: name) | Road cells | slot 0, clear, no event | slot 1 (rush), clear, no event | slot 1 (rush), rain, no event | slot 1 (rush), rain, event on
+0: north | 26 | 0.170 | 0.242 | 0.437 | 0.466
+1: east | 24 | 0.170 | 0.244 | 0.438 | 0.441
+2: south | 30 | 0.170 | 0.260 | 0.446 | 0.449
+3: west | 28 | 0.170 | 0.263 | 0.448 | 0.448
+
+Project Task 3: how often risk-aware costs change a depot -> cell route   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Situation | Depot trips whose route changes | ... with a longer plain route
+slot 1 (rush), rain, event on | 52/261 | 0/261
+slot 1 (rush), clear, event on | 52/261 | 0/261
+slot 0, rain, event on | 52/261 | 0/261
+slot 0, clear, event on | 53/261 | 1/261
+
+Project Task 3: a route that changes because of the risk (depot (2, 18) -> (8, 10))   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Route | Moves | Plain cost | Risk-aware cost
+Plain costs (OEL A*) | 14 | 62 | 81.1
+Risk-aware costs c(1 + λP) | 16 | 64 | 79.8
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+--- Project Task 3: delivery-risk Bayesian network: 15 s
+
+=== Project Task 4: control tower C0 / C1 / C2 ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+  C0 day 0: 38/51 on time, cost 8321, 3 interceptions
+  C0 day 1: 42/51 on time, cost 8779, 2 interceptions
+  C0 day 2: 36/51 on time, cost 7986, 3 interceptions
+  C0 day 3: 42/51 on time, cost 8484, 2 interceptions
+  C0 day 4: 38/51 on time, cost 8854, 5 interceptions
+  C0 day 5: 41/51 on time, cost 8473, 4 interceptions
+  C0 day 6: 35/51 on time, cost 8138, 5 interceptions
+  C0 day 7: 42/51 on time, cost 7362, 2 interceptions
+  C0 day 8: 38/51 on time, cost 8144, 1 interceptions
+  C0 day 9: 40/51 on time, cost 8641, 3 interceptions
+  C1 day 0: 36/51 on time, cost 7146, 3 interceptions
+  C1 day 1: 41/51 on time, cost 7761, 1 interceptions
+  C1 day 2: 38/51 on time, cost 7081, 8 interceptions
+  C1 day 3: 43/51 on time, cost 7187, 5 interceptions
+  C1 day 4: 39/51 on time, cost 7954, 4 interceptions
+  C1 day 5: 38/51 on time, cost 7605, 5 interceptions
+  C1 day 6: 39/51 on time, cost 6628, 0 interceptions
+  C1 day 7: 40/51 on time, cost 6930, 2 interceptions
+  C1 day 8: 38/51 on time, cost 7915, 2 interceptions
+  C1 day 9: 40/51 on time, cost 8081, 12 interceptions
+  C2 day 0: 41/51 on time, cost 6625, 1 interceptions
+  C2 day 1: 43/51 on time, cost 7660, 0 interceptions
+  C2 day 2: 39/51 on time, cost 7183, 5 interceptions
+  C2 day 3: 43/51 on time, cost 6809, 2 interceptions
+  C2 day 4: 37/51 on time, cost 8226, 5 interceptions
+  C2 day 5: 42/51 on time, cost 6749, 3 interceptions
+  C2 day 6: 40/51 on time, cost 6744, 1 interceptions
+  C2 day 7: 40/51 on time, cost 6937, 1 interceptions
+  C2 day 8: 40/51 on time, cost 7498, 1 interceptions
+  C2 day 9: 41/51 on time, cost 7486, 5 interceptions
+
+Project Task 4: C0 / C1 / C2 over 10 seeded days, with the disruptions (mean ± 95% CI)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Configuration | Days | On-time delivery rate | Total route cost | Rival interceptions | Delivered | Undeliverable (closure) | Stranded trips | Delayed trips
+C0: OEL planner only (greedy assignment, plain costs) | 10 | 0.769 ± 0.036 | 8318 ± 315 | 3.00 ± 0.95 | 43.0 ± 1.2 | 8.0 ± 1.2 | 4.6 ± 1.4 | 13.2 ± 2.8
+C1: C0 + CSP scheduling | 10 | 0.769 ± 0.027 | 7429 ± 356 | 4.20 ± 2.56 | 44.2 ± 1.3 | 6.8 ± 1.3 | 3.8 ± 1.7 | 10.8 ± 2.1
+C2: C1 + risk-aware costs | 10 | 0.796 ± 0.026 | 7192 ± 369 | 2.40 ± 1.40 | 44.4 ± 1.1 | 6.6 ± 1.1 | 3.6 ± 1.0 | 10.8 ± 2.3
+
+Project Task 4: schedule changes during day 0 (C2)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+From slot | Why | Solver | Parcels scheduled | Newly scheduled | Moved | Recharge slots
+0 | start of day | MRV+FC | 47 | P001, P002, P003, P004, P005, P006, P007, P008, P009, P010, P011, P012 | - | V1:7, V2:0, V3:4, V4:5, V5:6
+1 | missed parcels | MRV+FC | 47 | - | P038, P042 | V1:7, V2:0, V3:4, V4:5, V5:6
+2 | missed parcels | MRV+FC | 47 | - | P004, P032, P038 | V1:7, V2:0, V3:4, V4:5, V5:6
+3 | missed parcels | MRV+FC | 47 | - | P004, P006 | V1:7, V2:0, V3:4, V4:5, V5:6
+3 | rush_parcel: +4 parcels | MRV+FC | 51 | R3-001, R3-002, R3-003, R3-004 | P002, P021 | V1:7, V2:0, V3:4, V4:5, V5:6
+5 | road_closure: segment west | MRV+FC | 45 | - | - | V1:7, V2:0, V3:4, V4:5, V5:6
+6 | rival_swarm: +4 rival moves | MRV+FC | 45 | - | - | V1:7, V2:0, V3:4, V4:5, V5:6
+  C0 day 0: 40/47 on time, cost 8819, 18 interceptions
+  C0 day 1: 39/47 on time, cost 9698, 2 interceptions
+  C0 day 2: 35/47 on time, cost 9211, 11 interceptions
+  C0 day 3: 42/47 on time, cost 8577, 2 interceptions
+  C0 day 4: 37/47 on time, cost 10133, 14 interceptions
+  C0 day 5: 39/47 on time, cost 8884, 5 interceptions
+  C0 day 6: 38/47 on time, cost 9357, 4 interceptions
+  C0 day 7: 38/47 on time, cost 9137, 6 interceptions
+  C0 day 8: 31/47 on time, cost 7866, 5 interceptions
+  C0 day 9: 41/47 on time, cost 9743, 7 interceptions
+  C1 day 0: 37/47 on time, cost 7285, 7 interceptions
+  C1 day 1: 37/47 on time, cost 8731, 2 interceptions
+  C1 day 2: 35/47 on time, cost 7619, 11 interceptions
+  C1 day 3: 44/47 on time, cost 7099, 3 interceptions
+  C1 day 4: 37/47 on time, cost 8549, 8 interceptions
+  C1 day 5: 41/47 on time, cost 8267, 5 interceptions
+  C1 day 6: 41/47 on time, cost 7930, 4 interceptions
+  C1 day 7: 42/47 on time, cost 8507, 4 interceptions
+  C1 day 8: 43/47 on time, cost 7549, 3 interceptions
+  C1 day 9: 42/47 on time, cost 8467, 10 interceptions
+  C2 day 0: 41/47 on time, cost 7228, 18 interceptions
+  C2 day 1: 41/47 on time, cost 8718, 19 interceptions
+  C2 day 2: 38/47 on time, cost 7478, 9 interceptions
+  C2 day 3: 46/47 on time, cost 6827, 2 interceptions
+  C2 day 4: 36/47 on time, cost 8865, 7 interceptions
+  C2 day 5: 41/47 on time, cost 7450, 3 interceptions
+  C2 day 6: 45/47 on time, cost 7439, 2 interceptions
+  C2 day 7: 42/47 on time, cost 8056, 4 interceptions
+  C2 day 8: 41/47 on time, cost 7726, 18 interceptions
+  C2 day 9: 41/47 on time, cost 8590, 5 interceptions
+
+Project Task 4: C0 / C1 / C2 over the same 10 days WITHOUT disruptions (mean ± 95% CI)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Configuration | Days | On-time delivery rate | Total route cost | Rival interceptions | Delivered | Undeliverable (closure) | Stranded trips | Delayed trips
+C0: OEL planner only (greedy assignment, plain costs) | 10 | 0.809 ± 0.048 | 9142 ± 466 | 7.40 ± 3.79 | 44.9 ± 1.9 | 0.0 ± 0.0 | 8.0 ± 2.5 | 14.7 ± 3.2
+C1: C0 + CSP scheduling | 10 | 0.849 ± 0.047 | 8000 ± 417 | 5.70 ± 2.24 | 44.6 ± 1.4 | 0.0 ± 0.0 | 7.2 ± 2.4 | 12.1 ± 2.3
+C2: C1 + risk-aware costs | 10 | 0.877 ± 0.044 | 7838 ± 494 | 8.70 ± 5.00 | 45.3 ± 1.1 | 0.0 ± 0.0 | 5.8 ± 2.4 | 11.4 ± 1.9
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+--- Project Task 4: control tower C0 / C1 / C2: 442 s
+
+=== Project Task 4: LLM dispatcher (4 tools) ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+request 1: FAIL (60 s)
+request 2: OK (47 s)
+request 3: OK (11 s)
+request 4: OK (41 s)
+request 5: OK (11 s)
+request 6: OK (19 s)
+request 7: OK (14 s)
+request 8: OK (59 s)
+request 9: OK (19 s)
+request 10: FAIL (22 s)
+
+Project Task 4: LLM dispatcher with 4 tools (plan_route, simulate, reschedule, query_risk)   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+Model | Requests | Success [95% CI] | Requests with a wrong tool | with an invented value | with a wrong value | LLM seconds/request
+qwen3:4b-instruct | 10 | 8/10 = 80% [49, 94] | 0 | 7 | 2 | 30
+
+Project Task 4: dispatcher, per request   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+# | Request | Correct tool calls (truth) | Truth result | LLM first reply | LLM retry | Verdict
+1 | Deliver stop 3 first. | plan_route({"stop_order": [[6, 2]]}) | infeasible | plan_route({"stop_order": [], "avoid_terrain": [], "min_final_fuel": 0, "algorithm": "greedy", "risk_aware": false, "slot": 0, "weather": "clear"}) | - | FAIL
+2 | Is the east corridor risky now? | query_risk({"segment": "east"}) | ok | query_risk({"segment": "east", "weather": "clear", "rush_hour": true}) | query_risk({"segment": "east", "slot": 3, "weather": "clear"}) | OK
+3 | Vehicle 4 broke down, reschedule. | reschedule({"action": "vehicle_breakdown", "vehicle": 4}) | ok | reschedule({"action": "vehicle_breakdown", "vehicle": 4, "slot": 1}) | - | OK
+4 | What's the delay risk in rain at rush hour? | query_risk({"weather": "rain", "rush_hour": true}) | ok | query_risk({"segment": "", "cell": [0, 0], "slot": 1, "weather": "rain", "rush_hour": true, "public_event": false, "vehicle_condition": "standard"}) | query_risk({"slot": 1, "weather": "rain", "rush_hour": true}) | OK
+5 | The west road segment is closed. Reschedule today's parcels. | reschedule({"action": "close_segment", "segment": "west"}) | ok | reschedule({"action": "close_segment", "segment": "west", "slot": 0}) | - | OK
+6 | A new fragile parcel must go to cell (9, 5) in slots 4 to 5; fit it into the schedule. | reschedule({"action": "add_parcel", "cell": [9, 5], "parcel_class": "fragile", "window": [4, 5]}) | ok | reschedule({"action": "add_parcel", "cell": [9, 5], "parcel_class": "fragile", "window": [4, 5]}) | - | OK
+7 | Run the simulation for day 2 with plain CSP scheduling (C1). | simulate({"day": 2, "config": "C1"}) | ok | simulate({"day": 2, "config": "C1"}) | - | OK
+8 | Plan a risk-aware route for slot 1 in the rain. | plan_route({"risk_aware": true, "slot": 1, "weather": "rain"}) | ok | plan_route({"stop_order": [], "avoid_terrain": [], "min_final_fuel": 0, "algorithm": "risk_aware", "risk_aware": true, "slot": 1, "weather": "rain"}) | plan_route({"stop_order": [], "avoid_terrain": [], "min_final_fuel": 0, "algorithm": "astar", "risk_aware": true, "slot": 1, "weather": "rain"}) | OK
+9 | If a vehicle is in bad condition during a public event, how likely is a delay? | query_risk({"vehicle_condition": "bad", "public_event": true}) | ok | query_risk({"segment": "", "cell": [], "slot": 0, "weather": "", "rush_hour": false, "public_event": true, "vehicle_condition": "bad"}) | - | OK
+10 | Vehicle 7 broke down, reschedule. | reschedule({"action": "vehicle_breakdown", "vehicle": 7}) | REJECTED (invalid request) | reschedule({"action": "vehicle_breakdown", "vehicle": 7, "slot": 0}) | reschedule({"action": "vehicle_breakdown", "vehicle": 1, "slot": 0}) | FAIL
+
+Project Task 4: every case where the LLM chose a wrong tool or invented a value   [Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)]
+# | Error type | Detail
+1 | invented_value | plan_route: added values the user never gave: {'algorithm': 'greedy', 'slot': 0, 'weather': 'clear'}
+1 | wrong_value | plan_route: got {'stop_order': None}, wanted {'stop_order': [[6, 2]]}
+2 | invented_value | query_risk: for a segment or a cell give only slot and weather (rush hour and the event zone come from the map); rush_hour, public_event and vehicle_condition are for a query without a place
+2 | invented_value | query_risk: added values the user never gave: {'slot': 3, 'weather': 'clear'}
+3 | invented_value | reschedule: added values the user never gave: {'slot': 1}
+4 | invented_value | query_risk: cell [0, 0] is an obstacle
+4 | invented_value | query_risk: vehicle_condition 'standard' is not valid; use one of ['good', 'bad']
+4 | invented_value | query_risk: for a segment or a cell give only slot and weather (rush hour and the event zone come from the map); rush_hour, public_event and vehicle_condition are for a query without a place
+4 | invented_value | query_risk: added values the user never gave: {'slot': 1}
+8 | invented_value | plan_route: algorithm 'risk_aware' is not valid; use one of ['astar', 'ucs', 'bfs', 'greedy']
+9 | invented_value | query_risk: added values the user never gave: {'slot': 0, 'rush_hour': False}
+10 | invented_value | reschedule: vehicle 7 must be an integer 1..5
+10 | wrong_value | executed reschedule({"action": "vehicle_breakdown", "vehicle": 1, "slot": 0}) for an invalid request
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+--- Project Task 4: LLM dispatcher (4 tools): 28 s
+
+=== Project self-checks ===
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)
+ok test_api_plan_matches_oel
+ok test_api_cost_one_way_and_blocked
+ok test_api_risk_costs_and_end
+ok test_api_trip_heuristic_and_fuel_check
+ok test_csp_mrv_fc_daily_valid
+ok test_min_conflicts_small
+ok test_reschedule_after_each_disruption
+ok test_bn_cpts_and_rejection_sampling
+--- Project self-checks: 14 s
+
+All done in 43.7 min. Results are in C:\Users\dell1\OneDrive\Desktop\AI oel\results
+Rimsha Irfan (470427) | Mishal Tariq (467741) | <Third Member Full Name> (486743)

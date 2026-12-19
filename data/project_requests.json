@@ -1,0 +1,22 @@
+[
+  {"id": 1, "text": "Deliver stop 3 first.",
+   "oracle": [{"tool": "plan_route", "args": {"stop_order": [[6, 2]]}}]},
+  {"id": 2, "text": "Is the east corridor risky now?",
+   "oracle": [{"tool": "query_risk", "args": {"segment": "east"}}]},
+  {"id": 3, "text": "Vehicle 4 broke down, reschedule.",
+   "oracle": [{"tool": "reschedule", "args": {"action": "vehicle_breakdown", "vehicle": 4}}]},
+  {"id": 4, "text": "What's the delay risk in rain at rush hour?",
+   "oracle": [{"tool": "query_risk", "args": {"weather": "rain", "rush_hour": true}}]},
+  {"id": 5, "text": "The west road segment is closed. Reschedule today's parcels.",
+   "oracle": [{"tool": "reschedule", "args": {"action": "close_segment", "segment": "west"}}]},
+  {"id": 6, "text": "A new fragile parcel must go to cell (9, 5) in slots 4 to 5; fit it into the schedule.",
+   "oracle": [{"tool": "reschedule", "args": {"action": "add_parcel", "cell": [9, 5], "parcel_class": "fragile", "window": [4, 5]}}]},
+  {"id": 7, "text": "Run the simulation for day 2 with plain CSP scheduling (C1).",
+   "oracle": [{"tool": "simulate", "args": {"day": 2, "config": "C1"}}]},
+  {"id": 8, "text": "Plan a risk-aware route for slot 1 in the rain.",
+   "oracle": [{"tool": "plan_route", "args": {"risk_aware": true, "slot": 1, "weather": "rain"}}]},
+  {"id": 9, "text": "If a vehicle is in bad condition during a public event, how likely is a delay?",
+   "oracle": [{"tool": "query_risk", "args": {"vehicle_condition": "bad", "public_event": true}}]},
+  {"id": 10, "text": "Vehicle 7 broke down, reschedule.", "invalid": true,
+   "oracle": [{"tool": "reschedule", "args": {"action": "vehicle_breakdown", "vehicle": 7}}]}
+]

@@ -1,0 +1,216 @@
+{
+  "instance_id": "fb8c20d6",
+  "grid_size": 20,
+  "terrain_cost": {
+    "road": 2,
+    "grass": 4,
+    "mud": 6,
+    "ford": 9
+  },
+  "obstacle_density": 0.278,
+  "start": [
+    2,
+    18
+  ],
+  "delivery_stops": [
+    [
+      17,
+      18
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      13,
+      13
+    ]
+  ],
+  "adversary": "chaser",
+  "slip_probability": 0.18,
+  "adversary_search_depth": 6,
+  "twists": [
+    "fuel_limit_with_charging_stations",
+    "one_way_streets"
+  ],
+  "charging_stations": [
+    [
+      13,
+      8
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      14,
+      12
+    ],
+    [
+      9,
+      12
+    ]
+  ],
+  "fuel_capacity": 140,
+  "one_way_cells": [
+    [
+      3,
+      0,
+      "S"
+    ],
+    [
+      4,
+      0,
+      "S"
+    ],
+    [
+      5,
+      0,
+      "S"
+    ],
+    [
+      5,
+      3,
+      "E"
+    ],
+    [
+      5,
+      4,
+      "E"
+    ],
+    [
+      5,
+      5,
+      "E"
+    ],
+    [
+      5,
+      6,
+      "E"
+    ],
+    [
+      6,
+      13,
+      "N"
+    ],
+    [
+      7,
+      13,
+      "N"
+    ],
+    [
+      8,
+      13,
+      "N"
+    ],
+    [
+      16,
+      1,
+      "E"
+    ],
+    [
+      16,
+      2,
+      "E"
+    ],
+    [
+      16,
+      3,
+      "E"
+    ],
+    [
+      19,
+      8,
+      "E"
+    ],
+    [
+      19,
+      9,
+      "E"
+    ],
+    [
+      19,
+      10,
+      "E"
+    ],
+    [
+      19,
+      11,
+      "E"
+    ]
+  ],
+  "third_twist": "heavy_cargo",
+  "project_extension": {
+    "fleet_size": 5,
+    "vehicle_capacity": 4,
+    "vehicle_capabilities": [
+      [
+        "standard",
+        "fragile"
+      ],
+      [
+        "standard",
+        "fragile",
+        "hazmat"
+      ],
+      [
+        "standard",
+        "fragile",
+        "hazmat"
+      ],
+      [
+        "standard",
+        "hazmat"
+      ],
+      [
+        "standard"
+      ]
+    ],
+    "special_parcel_classes": [
+      "fragile",
+      "hazmat"
+    ],
+    "parcels_per_day": 47,
+    "stress_test_parcels": 139,
+    "horizon_slots": 8,
+    "time_window_width_slots": 2,
+    "charging_bays": 1,
+    "bn_extra_causes": [
+      "public_event",
+      "vehicle_condition"
+    ],
+    "risk_lambda": 1.01,
+    "disruptions": [
+      {
+        "slot": 3,
+        "type": "rush_parcel",
+        "target": 4
+      },
+      {
+        "slot": 5,
+        "type": "road_closure",
+        "target": 3
+      },
+      {
+        "slot": 6,
+        "type": "rival_swarm",
+        "target": 4
+      }
+    ]
+  },
+  "twist_derivation": {
+    "seed_tag": "twists",
+    "capacity_drawn": 85,
+    "min_feasible_capacity": 117,
+    "one_way_streets": 5,
+    "one_way_corridors_rejected": 0
+  }
+}

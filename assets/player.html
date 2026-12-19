@@ -1,0 +1,314 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+/* Player embedded in the Streamlit app (st.components.v1.html). Python computes the whole trace; this page only
+   animates it, so playback is smooth (no server round trip per turn) and nothing outside the player re-renders. */
+:root { __VARS__ }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); font: 14px/1.45 "Source Sans Pro", "Source Sans 3", system-ui, sans-serif; }
+.wrap { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); gap: 16px; padding: 2px; height: 100%;
+  align-items: start; }
+.ctrl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; }
+button, select { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; min-width: 96px; }
+input[type=range] { flex: 1 1 100%; min-width: 140px; accent-color: var(--accent); }
+.chip { font: 12px ui-monospace, Consolas, monospace; color: var(--accent); background: var(--accent-soft); padding: 5px 9px;
+  border-radius: 7px; min-width: 120px; text-align: center; font-variant-numeric: tabular-nums; }
+.gridbox { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+canvas { display: block; margin: 0 auto; border-radius: 6px; cursor: crosshair; }
+.hover { font: 12px ui-monospace, Consolas, monospace; color: var(--muted); height: 18px; margin-top: 6px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.legend { display: flex; flex-wrap: wrap; gap: 3px 12px; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.legend img { width: 16px; height: 16px; margin-right: 5px; vertical-align: -3px; }
+.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; height: 100%; }
+.logcard { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.ft { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ft th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+  padding: 4px 6px; border-bottom: 1px solid var(--border); }
+.ft td { padding: 6px; border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 120px; }
+.ft tr:last-child td { border-bottom: none; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; min-width: 0; }
+.stat .l { font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat .v { font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--text); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.stat .v small { font-size: 12px; color: var(--muted); }
+.good { color: var(--success) !important; } .warn { color: var(--warning) !important; } .bad { color: var(--danger) !important; }
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.card h4 { margin: 0 0 10px; font-size: 18px; font-weight: 600; display: flex;
+  justify-content: space-between; align-items: center; }
+.badge { font: 700 11px ui-monospace, Consolas, monospace; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--success);
+  color: var(--success); min-width: 52px; text-align: center; }
+.badge.loss { color: var(--danger); border-color: var(--danger); } .badge.draw { color: var(--warning); border-color: var(--warning); }
+.log { flex: 1 1 0; min-height: 90px; overflow-y: auto; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font: 12px/1.5 ui-monospace, Consolas, monospace; }
+.log p { margin: 0 0 3px; overflow-wrap: anywhere; }
+.log .t { color: var(--muted); }
+.SENSE b { color: var(--warning); } .REASON b { color: var(--accent); } .RIVAL b { color: var(--danger); }
+.ACT b { color: var(--success); }
+.tip { position: fixed; pointer-events: none; font: 12px ui-monospace, Consolas, monospace; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; color: var(--text); display: none; z-index: 5; }
+@media (max-width: 760px) { html, body { overflow: auto; } .wrap { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .log { flex: none; height: 300px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="gridbox">
+    <canvas id="cv" aria-label="Delivery grid"></canvas>
+    <div class="hover" id="hover">hover a cell for (row, col), terrain and cost</div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="side">
+    <div class="ctrl">
+      <button class="primary" id="play">▶ Run</button>
+      <button id="step">Step ›</button>
+      <button id="reset">↺ Reset</button>
+      <select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+        <option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+      <span class="chip" id="chip"></span>
+      <input type="range" id="slider" min="0" value="0" aria-label="Turn">
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="card" id="fleetcard" hidden><h4>Fleet status</h4><table class="ft" id="fleet"></table></div>
+    <div class="card logcard"><h4><span id="logtitle"></span><span class="badge" id="badge">LIVE</span></h4><div class="log" id="log"></div></div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+"use strict";
+const D = __DATA__;
+const T = D.T, F = D.frames, N = D.n;
+const $ = (s) => document.querySelector(s);
+let i = 0, frac = 0, playing = false, shown = -1;
+const cv = $("#cv"), g = cv.getContext("2d");
+let size = 0;
+
+// ------------------------------------------------------------------ layout: the canvas size depends only on WIDTH and the
+// fixed iframe height, so it never changes during playback.
+function resize() {
+  const box = cv.parentElement, dpr = devicePixelRatio || 1;
+  size = Math.floor(Math.min(box.clientWidth - 16, D.grid_px));
+  cv.style.width = cv.style.height = size + "px";
+  cv.width = cv.height = Math.round(size * dpr);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  bake(); draw();
+}
+
+// ------------------------------------------------------------------ drawing
+const TERR = [T["t-road"], T["t-grass"], T["t-mud"], T["t-ford"]];
+// Vehicle glyphs (SVG from Python) are rasterised ONCE per size into small canvases; drawing an SVG image every
+// animation frame is slow and made the run stutter.
+const ICON = {}, SPR = {};
+function bake() {
+  const px = Math.max(8, Math.round(size / N * (devicePixelRatio || 1)));
+  for (const k in ICON) if (ICON[k].complete && ICON[k].naturalWidth) {
+    const c = document.createElement("canvas"); c.width = c.height = px; c.getContext("2d").drawImage(ICON[k], 0, 0, px, px); SPR[k] = c;
+  }
+}
+for (const k in D.icons) { ICON[k] = new Image(); ICON[k].onload = () => { bake(); draw(); }; ICON[k].src = D.icons[k]; }
+function icon(k, x, y, s) { if (SPR[k]) g.drawImage(SPR[k], x - s / 2, y - s / 2, s, s); }
+const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
+function label(t, x, y, px, col) { g.fillStyle = col; g.font = `700 ${px}px "Segoe UI", sans-serif`; g.textAlign = "center";
+  g.textBaseline = "middle"; g.fillText(t, x, y + 0.5); }
+function poly(pts, col, w, dash) { if (pts.length < 2) return; g.strokeStyle = col; g.lineWidth = w; g.lineJoin = g.lineCap = "round";
+  g.setLineDash(dash || []); g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.stroke(); g.setLineDash([]); }
+function draw() {
+  if (!size) return;
+  const cs = size / N, C = (c) => [c[1] * cs + cs / 2, c[0] * cs + cs / 2], gap = Math.max(1, cs * 0.07);
+  const f = F[i], nx = F[Math.min(i + 1, F.length - 1)], t = playing ? frac : 0;
+  g.fillStyle = T["grid-line"]; g.fillRect(0, 0, size, size);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const v = D.grid[r][c]; g.fillStyle = v < 0 ? T["t-obstacle"] : TERR[v];
+    rr(c * cs + gap / 2, r * cs + gap / 2, cs - gap, cs - gap, cs * 0.12); g.fill();
+  }
+  const FL = D.fleet;
+  if (FL && FL.risk) for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {   // P(delay) tint
+    const p = FL.risk[r][c]; if (p == null) continue;
+    g.fillStyle = `rgba(212,42,64,${(0.85 * p).toFixed(3)})`; rr(c * cs + gap / 2, r * cs + gap / 2, cs - gap, cs - gap, cs * 0.12); g.fill();
+  }
+  if (D.twists.one_way) for (const [r, c, d] of D.one_way) {          // one-way chevrons
+    const [x, y] = C([r, c]), a = { E: 0, S: Math.PI / 2, W: Math.PI, N: -Math.PI / 2 }[d], k = cs * 0.2;
+    g.save(); g.translate(x, y); g.rotate(a); g.strokeStyle = T.arrow; g.lineWidth = Math.max(1.2, cs * 0.07);
+    g.beginPath(); g.moveTo(-k * 0.6, -k); g.lineTo(k * 0.6, 0); g.lineTo(-k * 0.6, k); g.stroke(); g.restore();
+  }
+  if (D.twists.fuel) for (const s of D.stations) {                    // charging stations: lightning bolt
+    const [x, y] = C(s), k = cs * 0.34;
+    g.fillStyle = T.station; g.beginPath(); g.moveTo(x + k * .15, y - k); g.lineTo(x - k * .5, y + k * .1); g.lineTo(x - k * .02, y + k * .1);
+    g.lineTo(x - k * .15, y + k); g.lineTo(x + k * .5, y - k * .1); g.lineTo(x + k * .02, y - k * .1); g.closePath();
+    g.strokeStyle = T.panel; g.lineWidth = 2; g.stroke(); g.fill();
+  }
+  if (FL) {
+    for (const [r, c] of FL.blocked) { const [x, y] = C([r, c]), k = cs * .28; g.strokeStyle = T.danger; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(x - k, y - k); g.lineTo(x + k, y + k); g.moveTo(x + k, y - k); g.lineTo(x - k, y + k); g.stroke(); }
+    g.globalAlpha = .75; for (const [col, cells] of FL.trails) poly(cells.map(C), col, Math.max(2, cs * .12)); g.globalAlpha = 1;
+    const onboard = new Set(f.v.flatMap((v) => v[3] || []));           // parcels some vehicle still carries
+    for (const q of FL.parcels) {                                     // class glyph; faded once delivered; ring = on time?
+      const [x, y] = C(q.cell), done = !onboard.has(q.id);
+      g.globalAlpha = done ? .3 : 1;
+      g.beginPath(); g.arc(x, y, cs * .42, 0, 7); g.strokeStyle = q.ok ? T.success : T.danger; g.lineWidth = 2; g.stroke();
+      icon("p_" + q.cls, x, y, cs * .7);
+      g.globalAlpha = 1;
+    }
+    for (const [name, r, c] of FL.labels) label(name, ...C([r, c]), Math.max(9, cs * .42), T.violet);
+  } else poly(F.slice(0, i + 1).map((x) => C(x.a)).concat(t ? [C(lerp(f.a, nx.a, t))] : []), T.trail, Math.max(2, cs * 0.16));
+  const plan = f.plan || D.plan_all || [];
+  if (plan.length > 1) poly(plan.map(C), T.path, Math.max(1.5, cs * 0.08), [cs * 0.28, cs * 0.2]);
+  const [dx, dy] = C(D.start);
+  g.strokeStyle = T.accent; g.lineWidth = 2; rr(dx - cs * .38, dy - cs * .38, cs * .76, cs * .76, cs * .15); g.stroke();
+  label("D", dx, dy, Math.max(8, cs * .36), T.accent);
+  const done = new Set(f.done);
+  D.stops.forEach((s, k) => {
+    const [x, y] = C(s), ok = done.has(k);
+    g.fillStyle = ok ? T["stop-done"] : T.stop; rr(x - cs * .4, y - cs * .4, cs * .8, cs * .8, cs * .15); g.fill();
+    label(ok ? "✓" : "S" + (k + 1), x, y, Math.max(8, cs * .34), T["on-stop"]);
+  });
+  for (const s of (D.slip_cells || []).filter((s) => s[0] < i)) {      // slip markers where the robot really ended up
+    const [x, y] = C(s[2]); g.fillStyle = T.warning; g.beginPath(); g.arc(x + cs * .28, y - cs * .28, cs * .17, 0, 7); g.fill();
+    label("!", x + cs * .28, y - cs * .28, Math.max(7, cs * .25), T.panel);
+  }
+  const rt = F.slice(Math.max(0, i - 8), i).map((x) => x.c).filter(Boolean);   // rival's recent trail
+  rt.forEach((c, k) => { const [x, y] = C(c); g.globalAlpha = .25 + .6 * k / rt.length; g.fillStyle = T.rival;
+    g.beginPath(); g.arc(x, y, cs * .1, 0, 7); g.fill(); });
+  g.globalAlpha = 1;
+  if (f.c) icon("rival", ...C(nx.c ? lerp(f.c, nx.c, t) : f.c), cs * .92);
+  if (FL) for (const [vid, pos, loaded] of f.v) {                     // each vehicle glides to its next cell
+    const to = (nx.v.find((w) => w[0] === vid) || [0, pos])[1], [x, y] = C(lerp(pos, to, t));
+    icon("v" + vid, x, y, cs * (loaded ? .95 : .72)); label("V" + vid, x, y - cs * .62, Math.max(8, cs * .3), T.text);
+  }
+  else icon("agent", ...C(lerp(f.a, nx.a, t)), cs * .92);
+}
+
+// ------------------------------------------------------------------ stats + log
+const fmt = (v) => v == null ? "–" : Number(v).toLocaleString(undefined, { maximumFractionDigits: 1 });
+const fuelCls = (v) => v / D.capacity < .2 ? "bad" : v / D.capacity < .45 ? "warn" : "good";
+function stats() {
+  const f = F[i], last = F.length - 1, x = D.extra;
+  const fuel = D.twists.fuel ? `${f.fuel}<small> / ${D.capacity}</small>` : "off";
+  const cards = D.mode === "game"
+    ? [["Path cost", fmt(f.cost), ""], ["Fuel left", fuel, fuelCls(f.fuel)], ["Search nodes", fmt(f.nodes), ""],
+       ["Slips / replans", `${f.slips}<small> / ${f.replans}</small>`, "warn"]]
+    : D.mode === "route"
+    ? [["Path cost", `${fmt(f.cost)}<small> / ${fmt(x.total)}</small>`, ""], ["Fuel at step", fuel, fuelCls(f.fuel)],
+       ["Nodes expanded", fmt(x.expanded), ""], ["Step / moves", `${i}<small> / ${last}</small>`, ""]]
+    : [["Turn", `${f.turn}<small> / ${F[last].turn}</small>`, ""], ["Vehicles out", f.v.length, ""],
+       ["Carrying parcels", f.v.filter((v) => v[2]).length, ""], ["Parcels this slot", D.fleet.parcels.length, ""]];
+  if (D.fleet) fleetTable(f);
+  $("#stats").innerHTML = cards.map(([l, v, c]) => `<div class="stat"><div class="l">${l}</div><div class="v ${c}">${v}</div></div>`).join("");
+  $("#chip").textContent = D.mode === "route" ? `step ${i} / ${last}` : `turn ${f.turn ?? i} / ${F[last].turn ?? last}`;
+  const end = i === last;
+  $("#badge").textContent = end ? (x.badge || "DONE") : "LIVE";
+  $("#badge").className = "badge " + (end ? (x.badge || "").toLowerCase() : "");
+}
+// Fleet status (Control Tower): one row per vehicle, updated every turn.
+function fleetTable(f) {
+  const dist = (p) => f.c ? Math.abs(p[0] - f.c[0]) + Math.abs(p[1] - f.c[1]) : 99;
+  const rows = f.v.map(([vid, pos, n, ids, st]) => {
+    const d = dist(pos);
+    const [txt, col] = st === "stranded" ? ["Stranded", T.danger] : st === "done" ? ["Back at depot", T.muted]
+      : n && d <= 3 ? [`Rival ${d} cell${d === 1 ? "" : "s"} away`, T.rival] : n ? ["En route", T.success] : ["Returning", T.muted];
+    return [vid, `${n} / ${D.fleet.cap}`, ids.slice(0, 2).join(" ") + (ids.length > 2 ? " …" : "") || "—", txt, col];
+  }).concat(D.fleet.idle.map(([vid, txt]) => [vid, `0 / ${D.fleet.cap}`, "—", txt, T.muted]))
+    .sort((a, b) => a[0] - b[0]);
+  $("#fleet").innerHTML = "<tr><th>Veh</th><th>Load</th><th>On board</th><th>Status</th></tr>" + rows.map(([vid, load, nx, txt, col]) =>
+    `<tr><td style="color:${D.fleet.colors[vid]};font-weight:700">V${vid}</td><td>${load}</td><td>${nx}</td>`
+    + `<td style="color:${col}">${txt}</td></tr>`).join("");
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function log() {
+  const end = i === F.length - 1;
+  const vis = D.events.filter((e) => e[0] < 0 || e[0] < i || end);
+  const box = $("#log");
+  if (vis.length < shown || shown < 0) { box.innerHTML = ""; shown = 0; }
+  box.insertAdjacentHTML("beforeend", vis.slice(shown).map((e) =>
+    `<p class="${e[1]}"><span class="t">${e[3] != null ? `[t=${e[3]}] ` : e[0] < 0 ? "" : `[t=${e[0]}] `}</span><b>${e[1]}</b> ${esc(e[2])}</p>`).join(""));
+  shown = vis.length;
+  box.scrollTop = box.scrollHeight;                                 // the box scrolls; the page never moves
+}
+function show() { $("#slider").value = i; stats(); log(); draw(); }
+
+// ------------------------------------------------------------------ playback (requestAnimationFrame + interpolation)
+function setPlaying(on) {
+  if (on && i >= F.length - 1) { i = 0; shown = -1; }
+  playing = on && F.length > 1; frac = 0;
+  $("#play").textContent = playing ? "❚❚ Pause" : "▶ Run";
+  show();
+}
+let last = 0;
+function tick(ts) {
+  const dt = Math.min(100, ts - (last || ts)); last = ts;
+  if (playing) {
+    frac += dt * +$("#speed").value / 380;
+    if (frac >= 1) {
+      i += Math.floor(frac); frac %= 1;
+      if (i >= F.length - 1) { i = F.length - 1; frac = 0; playing = false; $("#play").textContent = "▶ Run"; }
+      show();
+    } else draw();
+  }
+  requestAnimationFrame(tick);
+}
+$("#play").onclick = () => setPlaying(!playing);
+$("#step").onclick = () => { playing = false; $("#play").textContent = "▶ Run"; i = Math.min(F.length - 1, i + 1); show(); };
+$("#reset").onclick = () => { playing = false; $("#play").textContent = "▶ Run"; i = 0; shown = -1; show(); };
+$("#slider").max = F.length - 1;
+$("#slider").oninput = (e) => { playing = false; $("#play").textContent = "▶ Run"; i = +e.target.value; show(); };
+addEventListener("keydown", (e) => {
+  if (e.key === " ") { e.preventDefault(); setPlaying(!playing); }
+  if (e.key === "ArrowRight") $("#step").click();
+  if (e.key === "ArrowLeft") { playing = false; i = Math.max(0, i - 1); show(); }
+});
+
+// ------------------------------------------------------------------ hover info
+const tip = $("#tip");
+cv.onmousemove = (e) => {
+  const rc = cv.getBoundingClientRect(), cs = rc.width / N;
+  const c = Math.floor((e.clientX - rc.left) / cs), r = Math.floor((e.clientY - rc.top) / cs);
+  if (r < 0 || c < 0 || r >= N || c >= N) return;
+  const v = D.grid[r][c], name = v < 0 ? "Obstacle" : D.terrain[v][0].toUpperCase() + D.terrain[v].slice(1);
+  let s = `(${r}, ${c}) · ${name}` + (v < 0 ? "" : ` · cost ${D.terrain_cost[D.terrain[v]]}`);
+  const k = D.stops.findIndex((x) => x[0] === r && x[1] === c);
+  if (k >= 0) s += ` · stop S${k + 1}`;
+  if (D.start[0] === r && D.start[1] === c) s += " · depot";
+  if (D.twists.fuel && D.stations.some((x) => x[0] === r && x[1] === c)) s += " · charging station";
+  if (D.fleet) {
+    if (D.fleet.risk && D.fleet.risk[r][c] != null) s += ` · P(delay) ${D.fleet.risk[r][c].toFixed(2)}`;
+    for (const q of D.fleet.parcels) if (q.cell[0] === r && q.cell[1] === c) s += ` · ${q.tip}`;
+    if (D.fleet.blocked.some((b) => b[0] === r && b[1] === c)) s += " · closed road";
+  }
+  const ow = D.twists.one_way && D.one_way.find((o) => o[0] === r && o[1] === c);
+  if (ow) s += ` · one-way ${ow[2]}`;
+  $("#hover").textContent = s; tip.textContent = s; tip.style.display = "block";
+  tip.style.left = Math.min(innerWidth - tip.offsetWidth - 6, e.clientX + 12) + "px"; tip.style.top = (e.clientY + 14) + "px";
+};
+cv.onmouseleave = () => { tip.style.display = "none"; };
+
+// ------------------------------------------------------------------ legend + start
+const L = [["Depot", `border:2px solid ${T.accent}`], ["Stop", `background:${T.stop}`], ["Delivered", `background:${T["stop-done"]}`],
+  ["Station", `background:${T.station}`], ["Road", `background:${T["t-road"]}`], ["Grass", `background:${T["t-grass"]}`],
+  ["Mud", `background:${T["t-mud"]}`], ["Ford", `background:${T["t-ford"]}`], ["Obstacle", `background:${T["t-obstacle"]}`],
+  ["Planned path", `border-top:2px dashed ${T.path};height:0;border-radius:0`], ["Slip", `background:${T.warning};border-radius:50%`],
+  ["One-way", `background:${T.arrow}`]];
+const FLEG = ["Depot", "Station", "Road", "Grass", "Mud", "Ford", "Obstacle", "One-way"];
+$("#legend").innerHTML = (D.fleet ? D.fleet.legend.map(([k, l]) => `<span><img src="${D.icons[k]}" alt="">${l}</span>`).join("")
+    + ["standard", "fragile", "hazmat"].map((k) => `<span><img src="${D.icons["p_" + k]}" alt="">${k[0].toUpperCase() + k.slice(1)}</span>`).join("")
+    + `<span>Parcel faded = delivered; green ring = on time</span>`
+    + `<span><i style="background:rgba(212,42,64,.7)"></i>P(delay)</span><span style="color:${T.danger}">✕ closed road</span>`
+  : `<span><img src="${D.icons.agent}" alt="">Agent</span>`)
+  + (D.mode !== "route" ? `<span><img src="${D.icons.rival}" alt="">Rival</span>` : "")
+  + L.filter(([l]) => !D.fleet || FLEG.includes(l)).map(([l, s]) => `<span><i style="${s}"></i>${l}</span>`).join("");
+$("#logtitle").textContent = D.log_title;
+$("#fleetcard").hidden = !D.fleet;
+new ResizeObserver(resize).observe(cv.parentElement);
+show();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

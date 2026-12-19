@@ -1,0 +1,4 @@
+# Streamlit's own widgets (sliders, radios, toggles) use the same red accent as the app.
+[theme]
+primaryColor = "#FF4B4B"
+font = "sans serif"
